@@ -5,7 +5,7 @@ mfe:
     show: Montre
     toggle_less: Montre mwins
     toggle_less_html: Montre mwins <span class='govuk-visually-hidden'>%{visually_hidden_text}</span>
-    toggle_more: '%{show} %{number} plis'
+    toggle_more: "%{show} %{number} plis"
     toggle_more_html: "%{show} %{number} plis <span class='govuk-visually-hidden'>%{visually_hidden_text}</span>"
     translations: Tradiksion
   components:
@@ -14,19 +14,19 @@ mfe:
       show_all: Montre tou seksion
       this_section_visually_hidden: " sa seksion-la"
     app_promo_banner:
-      aria_label: 
-      body_text: 
-      close: 
-      title_text: 
-      view: 
+      aria_label:
+      body_text:
+      close:
+      title_text:
+      view:
     article_schema:
       scoped_search_description: Rod dan  %{title}
     attachment:
-      page:
-        one: 1 paz
-        other: '%{count} paz'
       opendocument_html: Sa fisie-la dan format <a href='https://www.gov.uk/guidance/using-open-document-formats-odf-in-your-organisation' target=%{target} class='govuk-link'>"OpenDocument"</a>
       order_a_copy: Komann enn exanpler
+      page:
+        one: 1 paz
+        other: "%{count} paz"
       preview_aria_label: Konsilte  %{title} online
       preview_link: Konsilte online
       reference: 'Ref: %{reference}'
@@ -67,14 +67,13 @@ mfe:
       hide: Maske sa mesaz-la
       text:
       - Nou itiliz sertin cookies esansiel pou fonksionnman sa sitweb-la
-      - Nou swete itiliz bann cookies siplemanter pou konpran kouma ou servi GOV.UK; rapel ou bann paramet ek amelior
-        servis piblik
+      - Nou swete itiliz bann cookies siplemanter pou konpran kouma ou servi GOV.UK; rapel ou bann paramet ek amelior servis piblik
       - Nou ousi itiliz cookies depoze par lezot sitweb pou propoz konteni depi zot servis
       title: Cookies lor GOV.UK
     devolved_nations:
       applies_to: Aplikab a
-      aria_label: 
-      england: 
+      aria_label:
+      england:
         end: " ek Langleter"
         middle: Langleter
         start: Langleter
@@ -82,7 +81,7 @@ mfe:
         end: " ek Irland-di-Nor"
         middle: Irland-di-Nor
         start: Irland-di-Nor
-      scotland: 
+      scotland:
         end: " ek Lekos"
         middle: Lekos
         start: Lekos
@@ -91,14 +90,13 @@ mfe:
         detailed_guide: Gid pou %{nation}
         guidance: Gid pou %{nation}
         publication: Piblikasion pou %{nation}
-      wales: 
+      wales:
         end: " ek Wales"
         middle: Wales
         start: Wales
     feedback:
       close:
-      dont_include_personal_info: Napa kominik okenn informasion personel ouswa finansie kouma ou Nimero Lasirans
-        Nasional ouswa ou kordone ou kart kredi
+      dont_include_personal_info: Napa kominik okenn informasion personel ouswa finansie kouma ou Nimero Lasirans Nasional ouswa ou kordone ou kart kredi
       email_address: Ladres email
       help_us_improve_govuk: Ed nou amelior GOV.UK
       is_not_useful: sa paz-la pa itil
@@ -159,7 +157,7 @@ mfe:
       part_of: Inklir dan
       published: Pibliye
       see_all_updates: Get tou bann miz-a-zour
-      show_all_updates: 
+      show_all_updates:
     modal_dialogue:
       close_modal: Ferm bwat dialog modal
     notice:
@@ -170,6 +168,10 @@ mfe:
       selected: Seleksione
     organisation_schema:
       all_content_search_description: Dekouver tou konteni depi %{organisation}
+    pagination:
+      next: Prosin
+      pagination: Pazinasion
+      previous: Presedan
     password_input:
       button: Montre
       button_aria_hide_label: Maske mo-de-pas
@@ -179,10 +181,6 @@ mfe:
       label: Mo-de-pas
       password_hidden_announcement: Ou mo-de-pas maske
       password_shown_announcement: Ou mo-de-pas vizib
-    pagination:
-      next: Prosin
-      pagination: Pazinasion
-      previous: Presedan
     print_link:
       text: Imprim sa paz-la
     radio:
@@ -203,13 +201,13 @@ mfe:
       related_guides: Gid detaye
       statistical_data_sets: Lansanb bann done statistik
       toggle_visually_hidden_text:
-        collections: 
+        collections:
         related_external_links:
         related_guides:
-        related_items: 
-        statistical_data_sets: 
-        topical_events: 
-        topics: 
+        related_items:
+        statistical_data_sets:
+        topical_events:
+        topics:
         world_locations:
       topical_events: Evennman aktialite
       topics: Explor sa tem-la
@@ -225,7 +223,7 @@ mfe:
       menu_toggle:
     share_links:
       all_opens_in_new_tab: Bann lien swivan ouver dan enn nouvo tab
-      opens_in_new_tab: (ouver dan enn nouvo tab)
+      opens_in_new_tab: "(ouver dan enn nouvo tab)"
     single_page_notification_button:
       subscribe_text: Resevwar bann email konsernan sa paz-la
       unsubscribe_text: Aret resevwar bann email konsernan sa paz-la
