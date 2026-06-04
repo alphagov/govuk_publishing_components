@@ -69,6 +69,9 @@ mfe:
       - Nou itiliz sertin cookies esansiel pou fonksionnman sa sitweb-la
       - Nou swete itiliz bann cookies siplemanter pou konpran kouma ou servi GOV.UK; rapel ou bann paramet ek amelior servis piblik
       - Nou ousi itiliz cookies depoze par lezot sitweb pou propoz konteni depi zot servis
+      text_additional_cookies:
+      text_intro:
+      text_list:
       title: Cookies lor GOV.UK
     devolved_nations:
       applies_to: Aplikab a
