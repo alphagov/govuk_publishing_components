@@ -4,3 +4,7 @@ snapshot:
     - 320
     - 641
     - 1280
+discovery:
+  allowedHostnames: ["*.openfreemap.org"]
+  networkIdleTimeout: 750
+  scrollToBottom: true
