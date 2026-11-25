@@ -36,6 +36,10 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
           title: "Day",
           titleTextStyle: { color: "#000", fontName: "GDS Transport", fontSize: "16", italic: false },
           format: nil,
+          viewWindow: {
+            min: nil,
+            max: nil,
+          },
         },
         vAxis: {
           textStyle: { color: "#000", fontName: "GDS Transport", fontSize: "16", italic: false },
@@ -43,7 +47,8 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
           titleTextStyle: { color: "#000", fontName: "GDS Transport", fontSize: "16", italic: false },
           format: nil,
           viewWindow: {
-            min: 0,
+            min: nil,
+            max: nil,
           },
         },
       }
@@ -91,9 +96,22 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
       expect(options).to eql(expected)
     end
 
-    it "sets the y axis scale correctly" do
-      required_params[:y_axis_auto_adjust] = true
-      expected[:vAxis][:viewWindow][:min] = "auto"
+    it "sets the h axis scale correctly" do
+      required_params[:h_axis_view_window_min] = 10
+      required_params[:h_axis_view_window_max] = 100
+      expected[:hAxis][:viewWindow][:min] = 10
+      expected[:hAxis][:viewWindow][:max] = 100
+
+      chart_helper = described_class.new(required_params)
+      options = chart_helper.chart_options
+      expect(options).to eql(expected)
+    end
+
+    it "sets the v axis scale correctly" do
+      required_params[:v_axis_view_window_min] = 10
+      required_params[:v_axis_view_window_max] = 100
+      expected[:vAxis][:viewWindow][:min] = 10
+      expected[:vAxis][:viewWindow][:max] = 100
 
       chart_helper = described_class.new(required_params)
       options = chart_helper.chart_options
