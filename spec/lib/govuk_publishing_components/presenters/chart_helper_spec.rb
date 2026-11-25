@@ -10,7 +10,7 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
       }
 
       expected = {
-        chartArea: { width: "auto", height: "auto" },
+        chartArea: { width: "auto", left: "auto", height: "auto" },
         crosshair: { orientation: "vertical", trigger: "both", color: "#ccc" },
         curveType: "none",
         enableInteractivity: true,
@@ -90,6 +90,15 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
     it "returns expected options when height is changed" do
       required_params[:height] = 300
       expected[:height] = 300
+
+      chart_helper = described_class.new(required_params)
+      options = chart_helper.chart_options
+      expect(options).to eql(expected)
+    end
+
+    it "returns expected options when chart area left is changed" do
+      required_params[:chart_area_left] = 300
+      expected[:chartArea][:left] = 300
 
       chart_helper = described_class.new(required_params)
       options = chart_helper.chart_options
