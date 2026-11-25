@@ -29,7 +29,7 @@ RSpec.describe GovukPublishingComponents::Presenters::ChartHelper do
         },
         pointSize: 8,
         height: 400,
-        tooltip: { isHtml: true },
+        tooltip: { isHtml: true, textStyle: { color: "#FFFFFF", fontName: "GDS Transport", fontSize: "16" } },
         series: {},
         hAxis: {
           textStyle: { color: "#000", fontName: "GDS Transport", fontSize: "16", italic: false },
