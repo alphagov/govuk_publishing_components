@@ -10,7 +10,8 @@ accessibility_criteria: |
     - use colours with a contrast ratio higher than 4.5:1 against the background colour to meet WCAG AA
     - use colours with an adjacent colour ratio of 3:1 to meet WCAG AA
     - provide an alternative way of interpreting the data, so it can be understood without relying on visual interpretation alone (e.g. a table)
-    - contain a heading and description which should explain:
+    - contain a heading
+    - be accompanied by a description, either within the component or adjacent to it, which should explain:
       - the highest and lowest values
       - overall trends or changes
       - significant differences between categories
