@@ -12,8 +12,8 @@
   header_class << "--three-quarters" if header_three_quarters
   source ||= false
 
-  if !heading || !description
-    raise ArgumentError, "A heading and description must be provided for accessibility purposes."
+  if !heading
+    raise ArgumentError, "A heading must be provided for accessibility purposes."
   end
 
   local_assigns[:margin_bottom] ||= 3
@@ -42,7 +42,9 @@
           heading_level: heading_level,
           margin_bottom: 2,
         } %>
-        <%= content_tag :p, description, class: "gem-c-chart__a11y-note-1 govuk-body" %>
+        <% unless description.empty? %>
+          <%= content_tag :p, description, class: "gem-c-chart__a11y-note-1 govuk-body" %>
+        <% end %>
     </div>
 
     <%= content_tag :div, class: "gem-c-chart__chart" do %>
