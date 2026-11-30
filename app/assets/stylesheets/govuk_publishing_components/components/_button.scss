@@ -4,7 +4,7 @@
 // we reset it to zero so we can set it separately using `gem-c-button--bottom-margin`
 // If we decide to use responsive margins consistently across components we can remove this
 .gem-c-button {
-  margin-bottom: 0;
+  margin-bottom: 40px;
 }
 
 // this will be moved and extended into a model for general component spacing
