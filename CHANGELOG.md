@@ -7,6 +7,10 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
+## Unreleased
+
+* Include @defra assets in gem files ([PR #5921](https://github.com/alphagov/govuk_publishing_components/pull/5921))
+
 ## 71.3.0
 
 * Add map component from frontend ([PR #5882](https://github.com/alphagov/govuk_publishing_components/pull/5882))
