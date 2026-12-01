@@ -10,6 +10,7 @@
   header_three_quarters ||= false
   header_class = "gem-c-chart__header"
   header_class << "--three-quarters" if header_three_quarters
+  hide_on_mobile ||= false
   source ||= false
 
   if !heading
@@ -26,6 +27,7 @@
   chart_helper = GovukPublishingComponents::Presenters::ChartHelper.new(local_assigns)
   component_helper = GovukPublishingComponents::Presenters::ComponentWrapperHelper.new(local_assigns)
   component_helper.add_class("gem-c-chart")
+  component_helper.add_class("gem-c-chart--hide-on-mobile") if hide_on_mobile
 
   require "chartkick"
   Chartkick.options[:html] = '<div id="%{id}"><noscript><p class="govuk-body">This chart uses JavaScript to work. To view the chart, turn on JavaScript in your browser’s settings.</p></noscript></div>'
@@ -46,6 +48,10 @@
           <%= content_tag :p, description, class: "gem-c-chart__a11y-note-1 govuk-body" %>
         <% end %>
     </div>
+
+    <% if hide_on_mobile %>
+      <%= content_tag :p, "This chart is not viewable on mobile devices, however you can view the data in the table below.", class: "gem-c-chart__mobile-message govuk-body" %>
+    <% end %>
 
     <%= content_tag :div, class: "gem-c-chart__chart" do %>
       <div class="govuk-visually-hidden">
