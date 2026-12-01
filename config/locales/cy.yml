@@ -227,8 +227,8 @@ cy:
     service_navigation:
       menu_toggle:
     share_links:
-      all_opens_in_new_tab: Bydd rhannu yn agor y dudalen hon mewn tab newydd
-      opens_in_new_tab:
+      all_opens_in_new_tab: Mae’r dolenni canlynol yn agor mewn tab newydd
+      opens_in_new_tab: "(yn agor mewn tab newydd)"
     single_page_notification_button:
       subscribe_text:
       unsubscribe_text:
