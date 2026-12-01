@@ -161,4 +161,19 @@ describe "Chart", type: :view do
     assert_select ".gem-c-chart__header", false
     assert_select ".gem-c-chart__header--three-quarters"
   end
+
+  it "can hide the chart on mobile" do
+    data[:hide_on_mobile] = true
+    render_component(data)
+
+    assert_select ".gem-c-chart--hide-on-mobile"
+    assert_select ".gem-c-chart__mobile-message", text: "This chart is not viewable on mobile devices, however you can view the data in the table below."
+  end
+
+  it "does not hide the chart on mobile by default" do
+    render_component(data)
+
+    assert_select ".gem-c-chart--hide-on-mobile", false
+    assert_select ".gem-c-chart__mobile-message", false
+  end
 end

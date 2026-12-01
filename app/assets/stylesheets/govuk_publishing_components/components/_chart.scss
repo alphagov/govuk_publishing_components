@@ -93,3 +93,15 @@
     display: inline-block;
   }
 }
+
+.gem-c-chart--hide-on-mobile .gem-c-chart__chart {
+  @include govuk-media-query($until: "tablet") {
+    display: none;
+  }
+}
+
+.gem-c-chart__mobile-message {
+  @include govuk-media-query($from: "tablet") {
+    display: none;
+  }
+}
