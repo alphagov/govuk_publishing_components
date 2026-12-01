@@ -7,7 +7,7 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-## Unreleased
+## 72.0.0
 
 * BREAKING: Upgrade to govuk frontend 6.2 ([PR #5864](https://github.com/alphagov/govuk_publishing_components/pull/5864))
 
