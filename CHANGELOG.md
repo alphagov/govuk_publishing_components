@@ -7,7 +7,7 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-## Unreleased
+## 71.3.1
 
 * Include @defra assets in gem files ([PR #5921](https://github.com/alphagov/govuk_publishing_components/pull/5921))
 
