@@ -7,7 +7,7 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-## Unreleased
+## 72.0.1
 
 * Update Welsh share links translations ([PR #5926](https://github.com/alphagov/govuk_publishing_components/pull/5926))
 
