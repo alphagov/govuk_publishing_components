@@ -75,7 +75,7 @@
           if (xhr.status === 200) {
             this.showFormSuccess()
             this.revealInitialPrompt()
-            this.activeForm.hidden = true
+            $form.hidden = true
             clearInterval(this.timerInterval)
           } else {
             this.showError(xhr)
@@ -181,10 +181,14 @@
     } else {
       error = genericError
     }
-    var $errors = this.activeForm.querySelector('.js-errors')
-    $errors.innerHTML = error
-    $errors.hidden = false
-    $errors.focus()
+
+    var $errors = this.activeForm ? this.activeForm.querySelector('.js-errors') : false
+
+    if ($errors) {
+      $errors.innerHTML = error
+      $errors.hidden = false
+      $errors.focus()
+    }
   }
 
   Feedback.prototype.showFormSuccess = function () {
