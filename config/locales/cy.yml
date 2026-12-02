@@ -153,7 +153,7 @@ cy:
       navigation_search_subheading:
       search_text:
     metadata:
-      and:
+      and: a|ac
       from: Gan
       hidden_heading:
       hide_all_updates: cuddio pob diweddariad
