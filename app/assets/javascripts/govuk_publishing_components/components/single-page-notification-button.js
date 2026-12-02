@@ -136,6 +136,10 @@
   }
 
   Modules.SinglePageNotificationButton = SinglePageNotificationButton
+  // Helper for tests to reset the cache
+  Modules.SinglePageNotificationButton._resetSharedFetchPromise = function () {
+    sharedFetchPromise = null
+  }
 })(window.GOVUK.Modules)
 
 /**
