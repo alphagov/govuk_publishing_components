@@ -9,7 +9,7 @@
 
 ## Unreleased
 
-* Fix feedback component errors on slow connections ([PR #5919](https://github.com/alphagov/govuk_publishing_components/pull/5919))  
+* Fix feedback component errors on slow connections ([PR #5919](https://github.com/alphagov/govuk_publishing_components/pull/5919))
 
 ## 72.0.1
 

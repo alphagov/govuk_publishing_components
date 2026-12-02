@@ -78,7 +78,7 @@
             $form.hidden = true
             clearInterval(this.timerInterval)
           } else {
-            this.showError(xhr)
+            this.showError(xhr, $form)
             this.enableSubmitFormButton($form)
           }
         }.bind(this)
@@ -160,7 +160,7 @@
     }
   }
 
-  Feedback.prototype.showError = function (error) {
+  Feedback.prototype.showError = function (error, $form) {
     var genericError = [
       '<h2>Sorry, we’re unable to receive your message right now.</h2>',
       ' <p>If the problem persists, we have other ways for you to provide',
@@ -177,18 +177,15 @@
     } else if (error.status === 422) {
       // there's clobbering by nginx on all 422 requests, which is why the response returns a rendered html page instead of the expected JSON
       // this is a temporary workaround to ensure that we are displaying relevant error messages to the users
-      error = this.activeForm.invalidInfoError || genericError
+      error = $form.invalidInfoError || genericError
     } else {
       error = genericError
     }
 
-    var $errors = this.activeForm ? this.activeForm.querySelector('.js-errors') : false
-
-    if ($errors) {
-      $errors.innerHTML = error
-      $errors.hidden = false
-      $errors.focus()
-    }
+    var $errors = $form.querySelector('.js-errors')
+    $errors.innerHTML = error
+    $errors.hidden = false
+    $errors.focus()
   }
 
   Feedback.prototype.showFormSuccess = function () {

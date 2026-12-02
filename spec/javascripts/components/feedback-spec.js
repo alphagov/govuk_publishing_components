@@ -509,6 +509,41 @@ describe('Feedback component', function () {
     })
   })
 
+  describe('cancelling the form while a submission is pending', function () {
+    beforeEach(function () {
+      jasmine.Ajax.install()
+      loadFeedbackComponent()
+      fillAndSubmitSomethingIsWrongForm()
+      document.querySelector('#something-is-wrong .js-close-form').click()
+    })
+
+    afterEach(function () {
+      jasmine.Ajax.uninstall()
+    })
+
+    it('does not throw and keeps the submitted form hidden when the request succeeds', function () {
+      expect(function () {
+        jasmine.Ajax.requests.mostRecent().respondWith({ status: 200, contentType: 'text/plain', responseText: '' })
+      }).not.toThrow()
+
+      expect(document.querySelector('#something-is-wrong').hidden).toBe(true)
+    })
+
+    it('does not throw when the request fails', function () {
+      expect(function () {
+        jasmine.Ajax.requests.mostRecent().respondWith({ status: 500, contentType: 'text/plain', responseText: '' })
+      }).not.toThrow()
+    })
+
+    it('shows the error in the submitted form, not the currently open form', function () {
+      document.querySelector('.js-page-is-not-useful').click()
+      jasmine.Ajax.requests.mostRecent().respondWith({ status: 500, contentType: 'text/plain', responseText: '' })
+
+      expect(document.querySelector('#something-is-wrong .js-errors').textContent).toContain('unable to receive your message')
+      expect(document.querySelector('#page-is-not-useful .js-errors').textContent.trim()).toBe('')
+    })
+  })
+
   describe('testing honeypot metadata on the "report a problem" form', function () {
     beforeEach(function () {
       jasmine.clock().install()
