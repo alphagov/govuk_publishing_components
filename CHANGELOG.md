@@ -7,7 +7,7 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-## Unreleased
+## 73.0.0
 
 * Remove unused organisation logo variants ([PR #5907](https://github.com/alphagov/govuk_publishing_components/pull/5907))
 * Add brand colour for OPMC ([PR #5939](https://github.com/alphagov/govuk_publishing_components/pull/5939))
