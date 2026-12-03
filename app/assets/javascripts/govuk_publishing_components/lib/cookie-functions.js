@@ -22,6 +22,7 @@
     govuk_chat_onboarding_complete: 'settings', // cookie details page to be updated when this is in use
     'ABTest-BankHolidaysTest': 'usage',
     'ABTest-SearchFreshnessBoost': 'usage',
+    'ABTest-HmrcVideo': 'usage',
     _ga: 'usage',
     _ga_VBLT2V3FZR: 'usage', // gtag cookie used to persist the session state, integration
     _ga_P1DGM6TVYF: 'usage', // staging
