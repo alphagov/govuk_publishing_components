@@ -89,6 +89,18 @@ describe "Metadata", type: :view do
     assert_definition("Related topics:", "a, b and c")
   end
 
+  it "renders multiples as a single sentence in welsh with a/ac depending on whether last item starts with a vowel" do
+    I18n.with_locale("cy") do
+      render_component(
+        from: %w[one another],
+        part_of: %w[this that],
+      )
+
+      assert_definition("Gan:", "one ac another")
+      assert_definition("Gan:", "this a that")
+    end
+  end
+
   it "renders multiples as a single sentence (except history) with translations applied" do
     I18n.with_locale("pl") do
       render_component(
