@@ -22,10 +22,17 @@
   }
 }
 
-// This can be removed once the organisation is added to govuk-frontend
+// These can be removed once organisations are added to govuk-frontend
 .brand--department-for-business-innovation-science-trade {
   &.brand__border-color,
   .brand__border-color {
     border-color: #ff4328;
+  }
+}
+
+.brand--office-for-the-prime-minister-and-cabinet  {
+  &.brand__border-color,
+  .brand__border-color {
+    border-color: #1d1d1d;
   }
 }
