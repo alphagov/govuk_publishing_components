@@ -55,6 +55,12 @@ describe "Breadcrumbs", type: :view do
     expect(structured_data["itemListElement"][2]["item"]["name"]).to eq("Section 3")
   end
 
+  it "escapes harmful HTML in the schema data" do
+    render_component(breadcrumbs: [{ title: "</script><script>alert('hi')</script>", url: "/section" }])
+
+    assert_select "script", text: "alert('hi')", count: 0
+  end
+
   it "omits breadcrumb structured data when no url is present" do
     breadcrumbs = [
       { title: "Section 1", url: "/section-1" },
