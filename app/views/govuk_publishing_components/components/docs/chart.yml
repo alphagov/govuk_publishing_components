@@ -1,9 +1,9 @@
 name: Chart (experimental)
 description: The chart component presents a data chart and a tabular version of the same data
 body: |
-  This component takes a set of data and presents it as a line graph and a table with one or more rows and lines.
+  This component takes a set of data and presents it as a line graph, column chart, or bar chart, alongside a table with one or more rows and lines.
   The chart relies upon chartkick and renders using JavaScript, so the table is provided as a fallback for a lack of JavaScript,
-  an accessible view on the data for screenreaders, and a simple view of the raw data for all users.
+  an accessible view on the data for screenreaders, and a simple view of the raw data for all users. We are using Google Charts within chartkick.
 accessibility_criteria: |
   Charts must:
 
