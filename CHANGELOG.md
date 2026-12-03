@@ -10,6 +10,7 @@
 ## Unreleased
 
 * Remove unused organisation logo variants ([PR #5907](https://github.com/alphagov/govuk_publishing_components/pull/5907))
+* Add a single fetch for all single page notification buttons per page ([PR #5928](https://github.com/alphagov/govuk_publishing_components/pull/5928))
 
 ## 72.0.1
 

@@ -1,5 +1,8 @@
 /* global fetch, DOMException, AbortController */
 (function (Modules) {
+  // Share a single fetch promise across all single page notification buttons per page
+  let sharedFetchPromise = null
+
   class SinglePageNotificationButton {
     constructor ($module) {
       /** @type {HTMLDivElement} */
@@ -42,7 +45,12 @@
         }
 
         const personalisationEndpoint = this.getPersonalisationEndpoint(this.basePathInput.value, this.buttonLocation)
-        const personalisationData = await this.getPersonalisationData(personalisationEndpoint, 10000)
+
+        if (!sharedFetchPromise) {
+          sharedFetchPromise = this.getPersonalisationData(personalisationEndpoint, 10000)
+        }
+
+        const personalisationData = await sharedFetchPromise
         const customButtonText = this.getCustomButtonText(personalisationData.active, this.customSubscribeText, this.customUnsubscribeText)
 
         if (customButtonText) {
@@ -128,6 +136,10 @@
   }
 
   Modules.SinglePageNotificationButton = SinglePageNotificationButton
+  // Helper for tests to reset the cache
+  Modules.SinglePageNotificationButton._resetSharedFetchPromise = function () {
+    sharedFetchPromise = null
+  }
 })(window.GOVUK.Modules)
 
 /**
