@@ -5,9 +5,10 @@
     remaining = items[list_limit..items.length]
     items = items[0...list_limit]
   end
-  connector = " #{t("components.metadata.and")} "
+  connector = t("components.metadata.and")
+  connector = GovukPublishingComponents::AppHelpers::WelshHelper.connector(items, "components.metadata.and") if I18n.locale == :cy
 %>
-<%= items.to_sentence(two_words_connector: connector, last_word_connector: connector).html_safe %>
+<%= items.to_sentence(two_words_connector: " #{connector} ", last_word_connector: " #{connector} ").html_safe %>
 <% if remaining.any? %>
   <div class="gem-c-metadata__details-wrapper">
     <%= render "govuk_publishing_components/components/details", {
