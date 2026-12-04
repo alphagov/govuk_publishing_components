@@ -199,7 +199,7 @@ examples:
             - 1
             - 2
   column_chart_with_all_colours:
-    description: There are six colours. After that, charts should show black bars. Not that charts like this one are not recommended to be used in production, as GSS recommended a maximum of four categories. This is just to demonstrate all the available colours.
+    description: There are six colours. After that, charts should show black bars. Note that charts like this one are not recommended to be used in production, as GSS recommended a maximum of four categories. This is just to demonstrate all the available colours.
     data:
       header_three_quarters: true
       chart_type: column
