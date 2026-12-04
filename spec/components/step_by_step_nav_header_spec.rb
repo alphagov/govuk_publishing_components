@@ -38,6 +38,12 @@ describe "Step by step navigation header", type: :view do
     assert_equal expected_breadcrumb_values, rendered_values
   end
 
+  it "escapes harmful HTML in the machine readable breadcrumbs" do
+    render_component(title: "</script><script>alert('hi')</script>", path: "/notalink")
+
+    assert_select "script", text: "alert('hi')", count: 0
+  end
+
   it "renders with a link" do
     render_component(title: "This is my title", path: "/notalink")
 
