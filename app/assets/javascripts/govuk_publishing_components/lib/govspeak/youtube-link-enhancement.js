@@ -47,6 +47,15 @@
         <span class="gem-c-govspeak__youtube-placeholder-text">You can <a href="/help/cookies" class="govuk-link">change your cookie settings</a> or watch the video on YouTube instead:</span>
         <a href="${href}" class="govuk-link js-youtube-link"></a>
       `
+      var lang = $link.closest('[lang]')
+      if (lang && lang.getAttribute('lang') === 'cy') {
+        markup = `
+          <span class="govuk-heading-s">Sut i wylio’r fideo YouTube hwn</span>
+          <span class="gem-c-govspeak__youtube-placeholder-text">Mae fideo YouTube ar y dudalen hon. Ni allwch gael mynediad ato oherwydd eich gosodiadau cwcis.</span>
+          <span class="gem-c-govspeak__youtube-placeholder-text">Gallwch <a href="/help/cookies" class="govuk-link">newid eich gosodiadau cwcis</a> neu wylio’r fideo ar YouTube yn lle hynny:</span>
+          <a href="${href}" class="govuk-link js-youtube-link"></a>
+        `
+      }
       placeholder.innerHTML = markup
       const link = placeholder.querySelector('.js-youtube-link')
       link.textContent = text
