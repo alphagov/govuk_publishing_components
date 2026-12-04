@@ -20,6 +20,7 @@
 ## 72.0.1
 
 * Update Welsh share links translations ([PR #5926](https://github.com/alphagov/govuk_publishing_components/pull/5926))
+* Modify chart component ([PR #5937](https://github.com/alphagov/govuk_publishing_components/pull/5937))
 
 ## 72.0.0
 

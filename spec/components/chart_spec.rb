@@ -48,6 +48,12 @@ describe "Chart", type: :view do
     assert_select ".govuk-details__summary-text", text: "View data as a table"
   end
 
+  it "hides the description if it is not present" do
+    data[:description] = ""
+    render_component(data)
+    assert_select ".gem-c-chart__a11y-note-1", false
+  end
+
   it "renders the correct table data horizontally" do
     data[:table_direction] = "horizontal"
     render_component(data)
@@ -138,14 +144,7 @@ describe "Chart", type: :view do
     data[:heading] = nil
     expect {
       render_component(data)
-    }.to raise_error("A heading and description must be provided for accessibility purposes.")
-  end
-
-  it "throws an error if a description is not supplied" do
-    data[:description] = nil
-    expect {
-      render_component(data)
-    }.to raise_error("A heading and description must be provided for accessibility purposes.")
+    }.to raise_error("A heading must be provided for accessibility purposes.")
   end
 
   it "has the gem-c-chart__header class by default" do
@@ -161,5 +160,20 @@ describe "Chart", type: :view do
 
     assert_select ".gem-c-chart__header", false
     assert_select ".gem-c-chart__header--three-quarters"
+  end
+
+  it "can hide the chart on mobile" do
+    data[:hide_on_mobile] = true
+    render_component(data)
+
+    assert_select ".gem-c-chart--hide-on-mobile"
+    assert_select ".gem-c-chart__mobile-message", text: "This chart is not viewable on mobile devices, however you can view the data in the table below."
+  end
+
+  it "does not hide the chart on mobile by default" do
+    render_component(data)
+
+    assert_select ".gem-c-chart--hide-on-mobile", false
+    assert_select ".gem-c-chart__mobile-message", false
   end
 end
