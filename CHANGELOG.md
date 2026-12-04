@@ -7,6 +7,10 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
+# Unreleased
+
+* Make organisation logos accessible in Windows High Contrast mode ([PR #5876](https://github.com/alphagov/govuk_publishing_components/pull/5876))
+
 ## 72.1.0
 
 * [PNP-10367] Add metadata sentence joining Welsh support ([PR #5935](https://github.com/alphagov/govuk_publishing_components/pull/5935))
