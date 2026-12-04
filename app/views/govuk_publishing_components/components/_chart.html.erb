@@ -28,6 +28,7 @@
   component_helper = GovukPublishingComponents::Presenters::ComponentWrapperHelper.new(local_assigns)
   component_helper.add_class("gem-c-chart")
   component_helper.add_class("gem-c-chart--hide-on-mobile") if hide_on_mobile
+  component_helper.add_data_attribute({ module: "chart", chart_id: }) if hide_on_mobile
 
   require "chartkick"
   Chartkick.options[:html] = '<div id="%{id}"><noscript><p class="govuk-body">This chart uses JavaScript to work. To view the chart, turn on JavaScript in your browser’s settings.</p></noscript></div>'
