@@ -238,6 +238,59 @@ describe('Youtube link enhancement', function () {
       expect(document.querySelector('.gem-c-govspeak__youtube-placeholder a[href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t"]').textContent).toBe('What are the Discovery, Alpha, Beta and Live stages in developing a service?')
     })
 
+    it('adds the "How to watch this video" placeholder when cookies are refused', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+      container.innerHTML = `
+        <div class="gem-c-govspeak">
+          <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+        </div>
+      `
+      document.body.appendChild(container)
+
+      var element = document.querySelector('.gem-c-govspeak')
+      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
+      enhancement.init()
+
+      expect(element.textContent).toContain('How to watch this YouTube video')
+    })
+
+    it('adds the Welsh version of the "How to watch this video" placeholder when cookies are refused on a Welsh page', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+      container.innerHTML = `
+        <div lang="cy">
+          <div class="gem-c-govspeak">
+            <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+          </div>
+        </div>
+      `
+      document.body.appendChild(container)
+
+      var element = document.querySelector('.gem-c-govspeak')
+      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
+      enhancement.init()
+
+      expect(element.textContent).toContain('Sut i wylio’r fideo YouTube hwn')
+    })
+
+    it('adds the "How to watch this video" placeholder when a non-Welsh language is present', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+
+      container.innerHTML = `
+        <div lang="">
+          <div class="gem-c-govspeak">
+            <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+          </div>
+        </div>
+      `
+      document.body.appendChild(container)
+
+      var element = document.querySelector('.gem-c-govspeak')
+      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
+      enhancement.init()
+
+      expect(element.textContent).toContain('How to watch this YouTube video')
+    })
+
     it('doesn\'t add "How to watch this video" when embedding is set to disabled', function () {
       window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
 
