@@ -8,12 +8,10 @@ require_relative "all_components_config"
 describe "visual regression test runner Percy", :visual_regression do
   before do
     Capybara.current_driver = :selenium_chrome_headless
-    Capybara.default_max_wait_time = 30
   end
 
   after do
     Capybara.use_default_driver
-    Capybara.default_max_wait_time = 2
   end
 
   def visit_component(path)
@@ -46,11 +44,13 @@ describe "visual regression test runner Percy", :visual_regression do
       next if VisualRegressionConfig::SKIP_COMPONENTS.include?(link.path)
 
       if link.to_s.end_with? "/component-guide/map/preview"
+        Capybara.default_max_wait_time = 15
         map = YAML.load_file(Pathname.new("app/views/govuk_publishing_components/components/docs/map.yml"))
         map_example_count = map["examples"].count
         visit_component("/component-guide/map/preview?percy_tests=true")
         page.assert_selector("[data-map-loaded]", minimum: map_example_count)
       else
+        Capybara.default_max_wait_time = 2
         visit_component(link)
       end
       page.percy_snapshot(component_name)
