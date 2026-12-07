@@ -19,6 +19,10 @@
         })
       }, 200)
     })
+
+    if (window.innerWidth <= 640) {
+      this.module.querySelector(`.gem-c-details`).setAttribute('open', '')
+    }
   }
   Modules.Chart = Chart
 })(window.GOVUK.Modules)
