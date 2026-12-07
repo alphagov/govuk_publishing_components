@@ -87,7 +87,7 @@
             </caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell"></td>
+                <th class="govuk-table__header govuk-table__cell"><% if chart_type == "bar" %> <%= v_axis_title %> <% else %> <%= h_axis_title %> <% end %></th>
                 <% if table_direction == "horizontal" %>
                   <% keys.each do |key| %>
                     <th class="govuk-table__header govuk-table__cell--numeric" scope="col">

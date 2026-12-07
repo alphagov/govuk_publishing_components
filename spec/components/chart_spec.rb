@@ -14,6 +14,8 @@ describe "Chart", type: :view do
     {
       heading: "Page views chart",
       description: "This is a description",
+      h_axis_title: "Date",
+      v_axis_title: "Value",
       keys: (Date.new(2017, 12, 1)..Date.new(2017, 12, 12)).to_a,
       rows: [
         {
@@ -59,7 +61,7 @@ describe "Chart", type: :view do
     render_component(data)
     assert_select ".govuk-table__body .govuk-table__header:nth-child(1)", text: "2017"
     assert_select ".govuk-table__cell--numeric", 38
-    assert_select ".govuk-table__header", 14
+    assert_select ".govuk-table__header", 15
     assert_select "td:first", text: "5"
     assert_select "td:last", text: "121"
   end
@@ -69,7 +71,7 @@ describe "Chart", type: :view do
     render_component(data)
     assert_select ".govuk-table__body .govuk-table__header:nth-child(1)", text: "2017-12-01"
     assert_select ".govuk-table__cell--numeric", 26
-    assert_select ".govuk-table__header", 14
+    assert_select ".govuk-table__header", 15
 
     assert_select "td:first", text: "5"
     assert_select ".govuk-table__body tr:nth-of-type(4) td:first", text: "119"
