@@ -1,3 +1,4 @@
+//= require chartkick
 /* istanbul ignore next */
 /* global Chartkick */
 (function (Modules) {
