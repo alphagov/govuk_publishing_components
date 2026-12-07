@@ -1182,6 +1182,14 @@ examples:
       block: |
         <p>This content has a YouTube video link, converted to an accessible embedded player by component JavaScript. Bear in mind that the link will not convert if the paragraph it is in contains other content.</p>
         <p><a href="https://www.youtube.com/watch?v=y6hbrS3DheU">Operations: a developer's guide, by Anna Shipman</a></p>
+  youtube_embed_on_welsh_page:
+    description: The placeholder text 'How to watch this video' is shown in Welsh if govspeak is inside an element with a `lang='cy'` attribute.
+    data:
+      block: |
+        <div lang="cy">
+          <p>This content has a YouTube video link, converted to an accessible embedded player by component JavaScript. Bear in mind that the link will not convert if the paragraph it is in contains other content.</p>
+          <p><a href="https://www.youtube.com/watch?v=y6hbrS3DheU">Operations: a developer's guide, by Anna Shipman</a></p>
+        </div>
   youtube_embed_with_punctuation:
     description: YouTube links should still be enhanced if punctuation is in the same paragraph but outside the YT <a> tag.
     data:

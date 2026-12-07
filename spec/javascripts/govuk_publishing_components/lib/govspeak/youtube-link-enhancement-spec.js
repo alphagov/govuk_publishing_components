@@ -2,6 +2,14 @@
 /* global GOVUK */
 
 describe('Youtube link enhancement', function () {
+  function initScript (container) {
+    document.body.appendChild(container)
+    var element = document.querySelector('.gem-c-govspeak')
+    var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
+    enhancement.init()
+    return element
+  }
+
   describe('embed behaviour', function () {
     var container
 
@@ -21,13 +29,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
         <div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(1)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(0)
     })
@@ -38,13 +40,10 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
         <div>
       `
-
       document.body.appendChild(container)
-
       var element = document.querySelector('.gem-c-govspeak')
       var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element, 'custom-class')
       enhancement.init()
-
       expect(document.querySelectorAll('.custom-class').length).toBe(1)
     })
 
@@ -54,13 +53,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.gov.uk">GOV.UK</a></p>
         <div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(2)
     })
@@ -71,13 +64,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ" data-youtube-player="off">Agile at GDS</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(2)
     })
@@ -88,12 +75,7 @@ describe('Youtube link enhancement', function () {
           <p>We use <a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a> instead of waterfall.</p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(2)
       expect(document.querySelector('.gem-c-govspeak p').innerText).toBe('We use agile at GDS instead of waterfall.')
@@ -110,12 +92,7 @@ describe('Youtube link enhancement', function () {
           <p>"<a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a>.?!"</p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(6)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(0)
     })
@@ -133,13 +110,7 @@ describe('Youtube link enhancement', function () {
           <p>"<a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a>.?!"</p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       var links = document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link')
       expect(links.length).toBe(6)
 
@@ -160,13 +131,7 @@ describe('Youtube link enhancement', function () {
           <p><img src="agile-gds.png" alt="A sprint board"><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak img, .gem-c-govspeak a').length).toBe(3)
       expect(document.querySelector('.gem-c-govspeak p').innerText).toBe('agile at GDS')
@@ -179,12 +144,7 @@ describe('Youtube link enhancement', function () {
           <p>We use <a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a> instead of waterfall.</p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(2)
       expect(document.querySelector('.gem-c-govspeak p').innerText).toBe('We use agile at GDS instead of waterfall.')
@@ -199,13 +159,7 @@ describe('Youtube link enhancement', function () {
           <p><img src="agile-gds.png" alt="A sprint board"><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">agile at GDS</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak img, .gem-c-govspeak a').length).toBe(3)
       expect(document.querySelector('.gem-c-govspeak p').innerText).toBe('agile at GDS')
@@ -222,13 +176,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t">What are the Discovery, Alpha, Beta and Live stages in developing a service?</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link').length).toBe(2)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-placeholder').length).toBe(2)
@@ -236,6 +184,44 @@ describe('Youtube link enhancement', function () {
       expect(document.querySelector('.gem-c-govspeak__youtube-placeholder a[href="https://www.youtube.com/watch?v=0XpAtr24uUQ"]').textContent).toBe('Agile at GDS')
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-placeholder a[href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t"]').length).toBe(1)
       expect(document.querySelector('.gem-c-govspeak__youtube-placeholder a[href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t"]').textContent).toBe('What are the Discovery, Alpha, Beta and Live stages in developing a service?')
+    })
+
+    it('adds the "How to watch this video" placeholder when cookies are refused', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+      container.innerHTML = `
+        <div class="gem-c-govspeak">
+          <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+        </div>
+      `
+      var element = initScript(container)
+      expect(element.textContent).toContain('How to watch this YouTube video')
+    })
+
+    it('adds the Welsh version of the "How to watch this video" placeholder when cookies are refused on a Welsh page', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+      container.innerHTML = `
+        <div lang="cy">
+          <div class="gem-c-govspeak">
+            <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+          </div>
+        </div>
+      `
+      var element = initScript(container)
+      expect(element.textContent).toContain('Sut i wylio’r fideo YouTube hwn')
+    })
+
+    it('adds the "How to watch this video" placeholder when a non-Welsh language is present', function () {
+      window.GOVUK.cookie('cookies_policy', JSON.stringify({ campaigns: false }))
+
+      container.innerHTML = `
+        <div lang="">
+          <div class="gem-c-govspeak">
+            <p><a href="https://www.youtube.com/watch?v=0XpAtr24uUQ">Agile at GDS</a></p>
+          </div>
+        </div>
+      `
+      var element = initScript(container)
+      expect(element.textContent).toContain('How to watch this YouTube video')
     })
 
     it('doesn\'t add "How to watch this video" when embedding is set to disabled', function () {
@@ -247,13 +233,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t" data-youtube-player="off">What are the Discovery, Alpha, Beta and Live stages in developing a service?</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-placeholder').length).toBe(0)
@@ -275,13 +255,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t">What are the Discovery, Alpha, Beta and Live stages in developing a service?</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link').length).toBe(2)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-placeholder').length).toBe(2)
@@ -307,13 +281,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://youtu.be/_cyI7DMhgYc?si=A3Z-BiCIDRtOu27t">What are the Discovery, Alpha, Beta and Live stages in developing a service?</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       // Should be zero video enhancements and two cookies disabled messages
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link').length).toBe(2)
@@ -383,13 +351,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ">Livestream</a></p>
         <div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(1)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(0)
     })
@@ -400,13 +362,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ" data-youtube-player="off">Agile at GDS</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak p, .gem-c-govspeak a').length).toBe(2)
     })
@@ -420,13 +376,7 @@ describe('Youtube link enhancement', function () {
           <p><a href="https://www.youtube.com/embed/live_stream?channel=notarealchannel">What are the Discovery, Alpha, Beta and Live stages in developing a service?</a></p>
         </div>
       `
-
-      document.body.appendChild(container)
-
-      var element = document.querySelector('.gem-c-govspeak')
-      var enhancement = new GOVUK.GovspeakYoutubeLinkEnhancement(element)
-      enhancement.init()
-
+      initScript(container)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-video').length).toBe(0)
       expect(document.querySelectorAll('.gem-c-govspeak .gem-c-govspeak__youtube-placeholder-link').length).toBe(2)
       expect(document.querySelectorAll('.gem-c-govspeak__youtube-placeholder').length).toBe(2)
