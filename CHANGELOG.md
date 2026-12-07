@@ -12,6 +12,7 @@
 * Make organisation logos accessible in Windows High Contrast mode ([PR #5876](https://github.com/alphagov/govuk_publishing_components/pull/5876))
 * Escape JSON in breadcrumb structured data ([PR #5936](https://github.com/alphagov/govuk_publishing_components/pull/5936))
 * Add Welsh translation for Youtube placeholder text ([PR #5944](https://github.com/alphagov/govuk_publishing_components/pull/5944))
+* Match OPMC brand colour to the Design System ([PR #5953](https://github.com/alphagov/govuk_publishing_components/pull/5953))
 
 ## 72.1.0
 
