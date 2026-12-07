@@ -7,7 +7,7 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-# Unreleased
+## 72.1.1
 
 * Make organisation logos accessible in Windows High Contrast mode ([PR #5876](https://github.com/alphagov/govuk_publishing_components/pull/5876))
 * Escape JSON in breadcrumb structured data ([PR #5936](https://github.com/alphagov/govuk_publishing_components/pull/5936))
