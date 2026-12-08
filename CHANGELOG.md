@@ -8,7 +8,9 @@
   of the commit log.
 
 ## Unreleased
+
 * Upgrade to govuk frontend 6.3.0 ([PR #5929](https://github.com/alphagov/govuk_publishing_components/pull/5929))
+* Add a single fetch for all single page notification buttons per page ([PR #5928](https://github.com/alphagov/govuk_publishing_components/pull/5928))
 
 ## 72.1.1
 
