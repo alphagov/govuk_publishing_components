@@ -12,17 +12,21 @@
     window.addEventListener('resize', () => {
       clearTimeout(this.resizeTimer)
       this.resizeTimer = setTimeout(() => {
-        Chartkick.eachChart((chart) => {
-          if (chart.element.id === this.chartId) {
-            chart.redraw()
-          }
-        })
+        this.redrawChart()
       }, 200)
     })
 
     if (window.innerWidth <= 640) {
-      this.module.querySelector(`.gem-c-details`).setAttribute('open', '')
+      this.module.querySelector('.gem-c-details').setAttribute('open', '')
     }
+  }
+
+  Chart.prototype.redrawChart = function () {
+    Chartkick.eachChart((chart) => {
+      if (chart.element.id === this.chartId) {
+        chart.redraw()
+      }
+    })
   }
   Modules.Chart = Chart
 })(window.GOVUK.Modules)
