@@ -1,16 +1,17 @@
 name: Chart (experimental)
 description: The chart component presents a data chart and a tabular version of the same data
 body: |
-  This component takes a set of data and presents it as a line graph and a table with one or more rows and lines.
+  This component takes a set of data and presents it as a line graph, column chart, or bar chart, alongside a table with one or more rows and lines.
   The chart relies upon chartkick and renders using JavaScript, so the table is provided as a fallback for a lack of JavaScript,
-  an accessible view on the data for screenreaders, and a simple view of the raw data for all users.
+  an accessible view on the data for screenreaders, and a simple view of the raw data for all users. We are using Google Charts within chartkick.
 accessibility_criteria: |
   Charts must:
 
     - use colours with a contrast ratio higher than 4.5:1 against the background colour to meet WCAG AA
     - use colours with an adjacent colour ratio of 3:1 to meet WCAG AA
     - provide an alternative way of interpreting the data, so it can be understood without relying on visual interpretation alone (e.g. a table)
-    - contain a heading and description which should explain:
+    - contain a heading
+    - be accompanied by a description, either within the component or adjacent to it, which should explain:
       - the highest and lowest values
       - overall trends or changes
       - significant differences between categories
@@ -197,8 +198,8 @@ examples:
             - 1
             - 1
             - 2
-  bar_chart_with_all_colours:
-    description: There are six colours. After that, charts should show black bars. Not that charts like this one are not recommended to be used in production, as GSS recommended a maximum of four categories. This is just to demonstrate all the available colours.
+  column_chart_with_all_colours:
+    description: There are six colours. After that, charts should show black bars. Note that charts like this one are not recommended to be used in production, as GSS recommended a maximum of four categories. This is just to demonstrate all the available colours.
     data:
       header_three_quarters: true
       chart_type: column
@@ -358,13 +359,14 @@ examples:
             - 118
             - 85
             - 80
-  scale_y_axis_based_on_data:
+  scale_v_axis_based_on_data:
     description: |
-      By default the Y-axis will always start at zero, but this may not always be required.
+      By default the vertical axis will decide the lowest and highest values to show, but this may not always be ideal so it can be adjusted as needed.
 
-      If there are empty items in the data the chart line will either discontinue or leave a gap, as shown.
+      Note that if a value exceeds the range set by this option the chart won't adjust to accommodate it and the value will appear cut off.
     data:
-      y_axis_auto_adjust: true
+      v_axis_view_window_min: 1000
+      v_axis_view_window_max: 2000
       heading: Page views chart
       h_axis_title: Day
       v_axis_title: Views
@@ -400,6 +402,32 @@ examples:
             - 1670
             - 1430
             - 1352
+  scale_h_axis_based_on_data:
+    description: |
+      By default the horizontal axis will decide the lowest and highest values to show, but this may not always be ideal so it can be adjusted as needed.
+
+      Note that if a value exceeds the range set by this option the chart won't adjust to accommodate it and the value will appear cut off.
+    data:
+      h_axis_view_window_min: -20
+      h_axis_view_window_max: 25
+      chart_type: "bar"
+      heading: Hats owned
+      h_axis_title: Hats owned
+      v_axis_title: Person
+      description: This chart shows page views for January 2015.
+      hide_legend: true
+      keys:
+        - Jon
+        - Ash
+        - James
+        - Phil
+      rows:
+        - label: Hats owned
+          values:
+            - -18
+            - 5
+            - 10
+            - 23
   with_a_different_heading_level:
     description: Use a different heading level for the chart heading. It defaults to a H2.
     data:
@@ -547,3 +575,57 @@ examples:
             - 118
             - 85
             - 80
+  custom_chart_area_left:
+    description: Sometimes vertical axis labels are long and therefore get truncated, especially when the chart is rendered in a two thirds column. This can be solved by giving the label area a fixed width. An integer must be passed, which represents the width in pixels.
+    data:
+      chart_area_left: 500
+      chart_type: "bar"
+      heading: Hats owned
+      h_axis_title: Hats owned
+      v_axis_title: Person
+      description: This chart shows page views for January 2015.
+      hide_legend: true
+      keys:
+        - This is a longer label than usual
+        - Short Label
+        - This is a very very very very very long label
+        - This is another label
+      rows:
+        - label: Hats owned
+          values:
+            - 3
+            - 1
+            - 1
+            - 2
+  hide_on_mobile:
+    data:
+      hide_on_mobile: true
+      heading: Chart showing page views on the website in January 2015
+      h_axis_title: Day
+      v_axis_title: Views
+      description: This chart shows page views for January 2015.
+      source: GOV.UK
+      keys:
+        - "2015-01-01"
+        - "2015-01-02"
+        - "2015-01-03"
+        - "2015-01-04"
+        - "2015-01-05"
+        - "2015-01-06"
+        - "2015-01-07"
+        - "2015-01-08"
+        - "2015-01-09"
+        - "2015-01-10"
+      rows:
+        - label: January 2015
+          values:
+            - 500
+            - 1190
+            - 740
+            - 820
+            - 270
+            - 450
+            - 110
+            - 210
+            - 670
+            - 430

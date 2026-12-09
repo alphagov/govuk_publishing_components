@@ -11,6 +11,7 @@
     background-color: govuk-colour("black");
     box-shadow: none;
     border: 0;
+    padding: 5px; // This may not look like it's doing anything in the component guide, but when the component is on a page with a Content Security Policy that allows the inline styles, this is needed.
 
     span {
       color: govuk-colour("white");
@@ -90,5 +91,17 @@
 
   .gem-c-chart .gem-c-chart__a11y-note-link:focus-within {
     display: inline-block;
+  }
+}
+
+.gem-c-chart--hide-on-mobile .gem-c-chart__chart {
+  @include govuk-media-query($until: "tablet") {
+    display: none;
+  }
+}
+
+.gem-c-chart__mobile-message {
+  @include govuk-media-query($from: "tablet") {
+    display: none;
   }
 }

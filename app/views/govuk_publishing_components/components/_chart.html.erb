@@ -10,15 +10,16 @@
   header_three_quarters ||= false
   header_class = "gem-c-chart__header"
   header_class << "--three-quarters" if header_three_quarters
+  hide_on_mobile ||= false
   source ||= false
 
-  if !heading || !description
-    raise ArgumentError, "A heading and description must be provided for accessibility purposes."
+  if !heading
+    raise ArgumentError, "A heading must be provided for accessibility purposes."
   end
 
   local_assigns[:margin_bottom] ||= 3
 
-  chart_id = "chart-id-#{SecureRandom.hex(4)}"
+  chart_id ||= "chart-id-#{SecureRandom.hex(4)}"
   table_id = "table-id-#{SecureRandom.hex(4)}"
 
   @include_chart_script ||= OpenStruct.new(script_included: false)
@@ -26,6 +27,8 @@
   chart_helper = GovukPublishingComponents::Presenters::ChartHelper.new(local_assigns)
   component_helper = GovukPublishingComponents::Presenters::ComponentWrapperHelper.new(local_assigns)
   component_helper.add_class("gem-c-chart")
+  component_helper.add_class("gem-c-chart--hide-on-mobile") if hide_on_mobile
+  component_helper.add_data_attribute({ module: "chart", chart_id: }) if hide_on_mobile
 
   require "chartkick"
   Chartkick.options[:html] = '<div id="%{id}"><noscript><p class="govuk-body">This chart uses JavaScript to work. To view the chart, turn on JavaScript in your browser’s settings.</p></noscript></div>'
@@ -33,6 +36,7 @@
 <% if rows.length > 0 && keys.length > 0 %>
   <% unless @include_chart_script[:script_included] %>
     <%= javascript_include_tag "https://www.gstatic.com/charts/loader.js" %>
+    <%= javascript_include_tag "govuk_publishing_components/components/chart.js", integrity: false, type: "module" %>
     <% @include_chart_script[:script_included] = true %>
   <% end %>
   <%= tag.div(**component_helper.all_attributes) do %>
@@ -42,10 +46,16 @@
           heading_level: heading_level,
           margin_bottom: 2,
         } %>
-        <%= content_tag :p, description, class: "gem-c-chart__a11y-note-1 govuk-body" %>
+        <% unless description.empty? %>
+          <%= content_tag :p, description, class: "gem-c-chart__a11y-note-1 govuk-body" %>
+        <% end %>
     </div>
 
-    <%= content_tag :div, id: chart_id, class: "gem-c-chart__chart" do %>
+    <% if hide_on_mobile %>
+      <%= content_tag :p, "This chart is not viewable on mobile devices, however you can view the data in the table below.", class: "gem-c-chart__mobile-message govuk-body" %>
+    <% end %>
+
+    <%= content_tag :div, class: "gem-c-chart__chart" do %>
       <div class="govuk-visually-hidden">
         <%= content_tag :div, t("components.chart.accessibility_html"), class: "gem-c-chart__a11y-note-2" %>
       </div>
@@ -57,11 +67,11 @@
       </span>
 
       <% if chart_type == "column" %>
-        <%= column_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options) %>
+        <%= column_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options, id: chart_id) %>
       <% elsif chart_type == "bar" %>
-        <%= bar_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options) %>
+        <%= bar_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options, id: chart_id) %>
       <% else %>
-        <%= line_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options) %>
+        <%= line_chart(chart_helper.chart_format_data, colors: chart_helper.brand_colours, library: chart_helper.chart_options, id: chart_id) %>
       <% end %>
     <% end %>
 
@@ -77,7 +87,7 @@
             </caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
-                <td class="govuk-table__cell"></td>
+                <th class="govuk-table__header govuk-table__cell"><% if chart_type == "bar" %> <%= v_axis_title %> <% else %> <%= h_axis_title %> <% end %></th>
                 <% if table_direction == "horizontal" %>
                   <% keys.each do |key| %>
                     <th class="govuk-table__header govuk-table__cell--numeric" scope="col">
