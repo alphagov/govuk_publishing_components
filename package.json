@@ -33,7 +33,7 @@
     "chartkick": "^5.0.1",
     "choices.js": "^11.2.4",
     "govuk-frontend": "6.2.0",
-    "maplibre-gl": "^6.20.0",
+    "maplibre-gl": "^6.21.0",
     "sortablejs": "^1.15.7"
   },
   "devDependencies": {
