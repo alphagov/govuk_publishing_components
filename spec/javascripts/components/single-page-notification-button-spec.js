@@ -24,9 +24,7 @@ describe('Single page notification component', function () {
       container.remove()
     })
 
-    if (window.GOVUK.Modules.SinglePageNotificationButton._resetSharedFetchPromise) {
-      window.GOVUK.Modules.SinglePageNotificationButton._resetSharedFetchPromise()
-    }
+    GOVUK.Modules.SinglePageNotificationButton.sharedFetchPromise = null
   })
 
   it('calls the personalisation API on load', async function () {
