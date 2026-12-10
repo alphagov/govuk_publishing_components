@@ -10,7 +10,8 @@
     "govuk_publishing_components/rum-custom-data-*.js",
     "component_guide/accessibility-test-*.js",
     "component_guide/audit-filter-*.js",
-    "govuk_publishing_components/components/map/defra-map-*.js"
+    "govuk_publishing_components/components/map/defra-map-*.js",
+    "component_guide/rtl-toggle-*.js"
   ],
   "cssFiles": [
     "component_guide/application-*.css"
