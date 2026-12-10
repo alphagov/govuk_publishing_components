@@ -59,7 +59,7 @@
       panel_link_tracking = {}
       unless disable_ga4
         panel_link_tracking[:module] = "ga4-link-tracker"
-        panel_link_tracking[:ga4_link] = { "event_name": "information_click", "type": "map" }.to_json
+        panel_link_tracking[:ga4_link] = { "event_name": "navigation", "type": "map" }.to_json
       end
     %>
     <%= tag.div(data: panel_link_tracking) do %>
