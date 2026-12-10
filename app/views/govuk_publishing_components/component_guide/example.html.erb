@@ -22,7 +22,7 @@
     <div class="component-markdown">
       <%= sanitize @component_example.html_description %>
     </div>
-    <h2 class="govuk-heading-m js-toggle-heading">
+    <h2 class="govuk-heading-m js-toggle-heading" data-module="toggle-analytics">
       How it looks
       <small>(<a href="<%= component_preview_path(@component_doc.id, @component_example.id) %>" class="govuk-link">preview</a>)</small>
     </h2>
