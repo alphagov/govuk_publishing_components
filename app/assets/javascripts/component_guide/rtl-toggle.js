@@ -12,7 +12,7 @@
       }
 
       const triggerWrapper = document.createElement('small')
-      triggerWrapper.classList.add('rtl-trigger')
+      triggerWrapper.classList.add('toggle-link')
       const trigger = document.createElement('a')
       trigger.classList.add('govuk-link')
       trigger.textContent = 'show right to left'
