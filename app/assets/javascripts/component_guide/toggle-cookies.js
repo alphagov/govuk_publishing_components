@@ -9,29 +9,36 @@
     init () {
       const small = document.createElement('small')
       small.classList.add('preview-link')
-      const toggle = document.createElement('a')
-      toggle.setAttribute('href', '#')
-      toggle.classList.add('govuk-link')
-      toggle.textContent = this.cookieConsent() ? this.cookiesAreOn : this.cookiesAreCleared
-      small.appendChild(toggle)
+      this.toggle = document.createElement('a')
+      this.toggle.setAttribute('href', '#')
+      this.toggle.classList.add('govuk-link')
+      this.updateText()
+      small.appendChild(this.toggle)
       this.module.appendChild(small)
 
-      toggle.addEventListener('click', (e) => {
+      this.toggle.addEventListener('click', (e) => {
         e.preventDefault()
-        const target = e.target
-        if (this.cookieConsent()) {
-          // decline cookies
-          window.GOVUK.setDefaultConsentCookie()
-          target.textContent = this.cookiesAreCleared
-          window.GOVUK.deleteCookie('cookies_preferences_set')
-        } else {
-          // consent to cookies
-          window.GOVUK.approveAllCookieTypes()
-          target.textContent = this.cookiesAreOn
-          window.GOVUK.cookie('cookies_preferences_set', 'true', { days: 365 })
-          window.GOVUK.triggerEvent(window, 'cookie-consent')
-        }
+        this.updateConsent()
+        window.GOVUK.triggerEvent(window, 'guide-consent')
       })
+      window.addEventListener('guide-consent', () => this.updateText())
+    }
+
+    updateText () {
+      this.toggle.textContent = this.cookieConsent() ? this.cookiesAreOn : this.cookiesAreCleared
+    }
+
+    updateConsent () {
+      if (this.cookieConsent()) {
+        // decline cookies
+        window.GOVUK.setDefaultConsentCookie()
+        window.GOVUK.deleteCookie('cookies_preferences_set')
+      } else {
+        // consent to cookies
+        window.GOVUK.approveAllCookieTypes()
+        window.GOVUK.cookie('cookies_preferences_set', 'true', { days: 365 })
+        window.GOVUK.triggerEvent(window, 'cookie-consent')
+      }
     }
 
     cookieConsent () {
