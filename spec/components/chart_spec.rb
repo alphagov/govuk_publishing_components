@@ -169,7 +169,7 @@ describe "Chart", type: :view do
     render_component(data)
 
     assert_select ".gem-c-chart--hide-on-mobile"
-    assert_select ".gem-c-chart__mobile-message", text: "This chart is not viewable on mobile devices, however you can view the data in the table below."
+    assert_select ".gem-c-chart__mobile-message", text: "You can view a chart version of this table on a computer or tablet."
   end
 
   it "does not hide the chart on mobile by default" do
