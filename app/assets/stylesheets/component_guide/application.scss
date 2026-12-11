@@ -583,7 +583,9 @@ $code-delete-bg: #fadddd;
   }
 }
 
-.rtl-trigger {
+.toggle-link {
+  margin-right: 5px;
+
   &::before {
     content: "(";
   }

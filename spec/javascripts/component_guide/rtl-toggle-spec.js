@@ -49,7 +49,7 @@ describe('Right to left example toggle', function () {
 
     it('adds the required elements', function () {
       const heading = container.querySelector('.js-toggle-heading')
-      expect(heading.innerHTML).toEqual('Heading<small class="rtl-trigger"><a class="govuk-link" href="#">show right to left</a></small>')
+      expect(heading.innerHTML).toEqual('Heading<small class="toggle-link"><a class="govuk-link" href="#">show right to left</a></small>')
     })
 
     it('toggles correctly', function () {
