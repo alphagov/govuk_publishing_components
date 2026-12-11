@@ -1,5 +1,6 @@
 //= require ../govuk_publishing_components/initialise-vars
 //= require ./rtl-toggle
+//= require ./toggle-cookies
 //= require_tree ./vendor
 //= require_tree .
 //= require ../govuk_publishing_components/dependencies
