@@ -1,3 +1,3 @@
 module GovukPublishingComponents
-  VERSION = "72.1.1".freeze
+  VERSION = "72.2.0".freeze
 end
