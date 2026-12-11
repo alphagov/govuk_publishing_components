@@ -7,6 +7,9 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
+## Unreleased
+* Upgrade to govuk frontend 6.3.0 ([PR #5929](https://github.com/alphagov/govuk_publishing_components/pull/5929))
+
 ## 72.1.1
 
 * Make organisation logos accessible in Windows High Contrast mode ([PR #5876](https://github.com/alphagov/govuk_publishing_components/pull/5876))
