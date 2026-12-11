@@ -7,7 +7,13 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
+
+## Unreleased
+
+* Update chart fallback text on mobile ([PR #5963](https://github.com/alphagov/govuk_publishing_components/pull/5963))
+
 ## 72.2.0
+
 * Upgrade to govuk frontend 6.3.0 ([PR #5929](https://github.com/alphagov/govuk_publishing_components/pull/5929))
 
 ## 72.1.1
