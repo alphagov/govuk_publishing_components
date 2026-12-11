@@ -76,7 +76,7 @@
   <h2 class="govuk-heading-l" id="overview">Overview</h2>
   <% if @component_doc.display_preview? || @component_doc.display_html? %>
     <div data-module="rtl-toggle">
-      <h3 class="govuk-heading-m js-toggle-heading" id="how-it-looks">
+      <h3 class="govuk-heading-m js-toggle-heading" id="how-it-looks" data-module="toggle-analytics">
         <a href="<%= component_example_path(@component_doc.id, "default") %>" class="govuk-link">How it looks</a>
         <small>(<a href="<%= component_preview_path(@component_doc.id, "default") %>" class="govuk-link">preview</a>)</small>
         <small>(<a href="<%= component_preview_all_path(@component_doc.id) %>" class="govuk-link">preview all</a>)</small>
@@ -142,7 +142,7 @@
 
     <% @component_doc.other_examples.each do |example| %>
       <div class="component-example" id="<%= example.id %>" data-module="rtl-toggle">
-        <h3 class="govuk-heading-m js-toggle-heading">
+        <h3 class="govuk-heading-m js-toggle-heading" data-module="toggle-analytics">
           <a href="<%= component_example_path(@component_doc.id, example.id) %>" class="govuk-link"><%= example.name %></a>
           <small>(<a href="<%= component_preview_path(@component_doc.id, example.id) %>" class="govuk-link">preview</a>)</small>
         </h3>

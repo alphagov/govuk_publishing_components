@@ -583,9 +583,9 @@ $code-delete-bg: #fadddd;
   }
 }
 
-.rtl-trigger {
+.preview-link {
   &::before {
-    content: "(";
+    content: " (";
   }
 
   &::after {
