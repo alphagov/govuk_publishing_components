@@ -15,10 +15,16 @@ describe('Single page notification component', function () {
       </div>
     `
     document.body.appendChild(container)
+    return container
   }
 
   afterEach(function () {
-    document.body.removeChild(container)
+    var containers = document.querySelectorAll('[data-module=single-page-notification-button]')
+    containers.forEach(container => {
+      container.remove()
+    })
+
+    GOVUK.Modules.SinglePageNotificationButton.sharedFetchPromise = null
   })
 
   it('calls the personalisation API on load', async function () {
@@ -116,6 +122,20 @@ describe('Single page notification component', function () {
     var element = document.querySelector('[data-module=single-page-notification-button]')
     const singlePageButton = new GOVUK.Modules.SinglePageNotificationButton(element)
     await expectAsync(singlePageButton.getPersonalisationData(0)).toBeRejectedWith(new DOMException('Timeout', 'AbortError'))
+  })
+
+  it('should only send a single fetch request when using multiple button instances', async function () {
+    const container1 = createFixture()
+    const container2 = createFixture()
+
+    stubSuccessfulFetch({ base_path: '/current-page-path', active: false })
+
+    const module1 = new GOVUK.Modules.SinglePageNotificationButton(container1.querySelector('[data-module]'))
+    const module2 = new GOVUK.Modules.SinglePageNotificationButton(container2.querySelector('[data-module]'))
+
+    await Promise.all([module1.init(), module2.init()])
+
+    expect(window.fetch).toHaveBeenCalledTimes(1)
   })
 
   const stubSuccessfulFetch = (personalisationData) => {
