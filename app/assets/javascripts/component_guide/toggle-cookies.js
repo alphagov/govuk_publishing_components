@@ -8,7 +8,7 @@
 
     init () {
       const small = document.createElement('small')
-      small.classList.add('preview-link')
+      small.classList.add('toggle-link')
       this.toggle = document.createElement('a')
       this.toggle.setAttribute('href', '#')
       this.toggle.classList.add('govuk-link')
