@@ -22,7 +22,7 @@ describe('Toggle cookies', function () {
     })
 
     it('adds an "accept cookies" toggle element', function () {
-      expect(container.innerHTML).toEqual('<small class="preview-link"><a href="#" class="govuk-link">accept cookies</a></small>')
+      expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">accept cookies</a></small>')
     })
 
     it('accepts cookies when the link is clicked', function () {
@@ -33,7 +33,7 @@ describe('Toggle cookies', function () {
 
     it('changes the text appropriately when the link is clicked', function () {
       container.querySelector('a').click()
-      expect(container.innerHTML).toEqual('<small class="preview-link"><a href="#" class="govuk-link">clear cookies</a></small>')
+      expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">clear cookies</a></small>')
     })
   })
 
@@ -45,7 +45,7 @@ describe('Toggle cookies', function () {
     })
 
     it('adds a "clear cookies" toggle element', function () {
-      expect(container.innerHTML).toEqual('<small class="preview-link"><a href="#" class="govuk-link">clear cookies</a></small>')
+      expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">clear cookies</a></small>')
     })
 
     it('rejects cookies when the link is clicked', function () {
@@ -56,7 +56,7 @@ describe('Toggle cookies', function () {
 
     it('changes the text appropriately when the link is clicked', function () {
       container.querySelector('a').click()
-      expect(container.innerHTML).toEqual('<small class="preview-link"><a href="#" class="govuk-link">accept cookies</a></small>')
+      expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">accept cookies</a></small>')
     })
   })
 })
