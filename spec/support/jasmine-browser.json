@@ -11,7 +11,8 @@
     "component_guide/accessibility-test-*.js",
     "component_guide/audit-filter-*.js",
     "govuk_publishing_components/components/map/defra-map-*.js",
-    "component_guide/rtl-toggle-*.js"
+    "component_guide/rtl-toggle-*.js",
+    "component_guide/toggle-cookies-*.js"
   ],
   "cssFiles": [
     "component_guide/application-*.css"
