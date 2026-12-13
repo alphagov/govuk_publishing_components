@@ -11,9 +11,6 @@
 * It runs twice if you do and breaks the map.
 */
 
-
-
-
 //= require @defra/interactive-map/dist/umd/index.js
 //= require @defra/interactive-map/dist/umd/im-core.js
 
