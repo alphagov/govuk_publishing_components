@@ -66,16 +66,24 @@ window.GOVUK.Modules = window.GOVUK.Modules || {};
         ]
       }
 
+      const mapStyles = [
+        {
+          id: 'colour',
+          label: 'Colour',
+          url: window.GOVUK.mapComponentStyles,
+          thumbnail: '',
+          backgroundColor: '#f5f5f0',
+          attribution: ''
+        }
+      ]
+
+      const mapStylesPlugin = defra.mapStylesPlugin({ mapStyles: mapStyles })
+
       const config = {
         mapProvider: defra.maplibreProvider({ workerUrl: cspWorker }),
         behaviour: 'inline',
-        mapStyle: {
-          url: window.GOVUK.mapComponentStyles,
-          selectedColor: '#000000',
-          haloColor: '#FFFFFF',
-          attribution: ''
-        },
-        plugins: [this.interactPlugin, datasetsPlugin],
+        mapStyle: mapStyles[0],
+        plugins: [this.interactPlugin, datasetsPlugin, mapStylesPlugin],
         urlPosition: 'none',
         minZoom: 4,
         maxZoom: 16,
