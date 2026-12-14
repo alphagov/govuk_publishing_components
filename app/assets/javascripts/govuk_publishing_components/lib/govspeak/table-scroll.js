@@ -19,9 +19,9 @@
     }, 10)
 
     // for all browsers
-    window.onresize = () => {
+    window.addEventListener('resize', () => {
       this.detectSizeChange()
-    }
+    })
 
     // for Firefox with 'zoom text only' (does not trigger onresize)
     const resizeObserver = new ResizeObserver(() => {
