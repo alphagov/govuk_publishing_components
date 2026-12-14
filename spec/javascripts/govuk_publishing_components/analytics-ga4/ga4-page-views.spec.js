@@ -469,32 +469,27 @@ describe('Google Tag Manager page view tracking', function () {
   })
 
   it('correctly sets the link tracking properties', function () {
-    // We can't spy on location, so instead we use an anchor link to change the URL temporarily
-    // Reset the URL so we can build the expected link string
-    var location
-    var linkForURLMock = document.createElement('a')
+    var location = document.location.href
+    var search = 'utm_source=notify&utm_medium=email&utm_campaign=fact_check&utm_term=sme&utm_content=view_the_fact_check'
+    var joiner = '&'
+    // only do this if not running headless, as URLs are treated differently
+    if (!navigator.webdriver) {
+      if (!location.includes('seed=') && !location.includes('path=')) {
+        joiner = '?'
+      }
+    }
 
-    linkForURLMock.href = '#'
-    linkForURLMock.click()
-    location = document.location.href
-
-    // Add utm parameters to the current page location
-    linkForURLMock.href = location + '&utm_source=notify&utm_medium=email&utm_campaign=fact_check&utm_term=sme&utm_content=view_the_fact_check'
-    linkForURLMock.click()
-
-    expected.page_view.location = location + '&utm_source=notify&utm_medium=email&utm_campaign=fact_check&utm_term=sme&utm_content=view_the_fact_check'
+    expected.page_view.location = location + joiner + search
     expected.page_view.utm_source = 'notify'
     expected.page_view.utm_medium = 'email'
     expected.page_view.utm_campaign = 'fact_check'
     expected.page_view.utm_term = 'sme'
     expected.page_view.utm_content = 'view_the_fact_check'
 
-    GOVUK.analyticsGa4.analyticsModules.PageViewTracker.init()
+    var module = GOVUK.analyticsGa4.analyticsModules.PageViewTracker
+    spyOn(module, 'getLocation').and.returnValue(location + joiner + search)
+    module.init()
     expect(window.dataLayer[0]).toEqual(expected)
-
-    // Reset the page location for other tests
-    linkForURLMock.href = '#'
-    linkForURLMock.click()
   })
 
   describe('correctly sets the referrer and dynamic properties', function () {
