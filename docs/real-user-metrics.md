@@ -109,7 +109,7 @@ You can test the changes locally to ensure the file has been updated correctly.
 - temporarily set the `debug` option in the reporter to `true` for testing purposes
 - load a local application pointed at your local components gem, and accept cookies
 - paste this command into the browser console: `copy(window.LUX.getDebug())` (it'll say `undefined` but the output will be in your copy/paste buffer)
-- visit the [SpeedCurve debugging tool](https://speedcurve-metrics.github.io/lux.js/debug-parser.html) and paste the output into it, and check the output for errors
+- visit the [SpeedCurve debugging tool](https://embrace-io.github.io/lux.js/debug-parser.html) and paste the output into it, and check the output for errors
 
 If you're using docker to run the application, your local server will have a `dev.gov.uk` domain name and it is possible to set up SpeedCurve to see the data from it. You will need to uncomment the `forceSample` line to make this work.
 
