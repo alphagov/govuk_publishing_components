@@ -7,10 +7,10 @@
   useful summary for people upgrading their application, not a replication
   of the commit log.
 
-
 ## Unreleased
 
 * Update chart fallback text on mobile ([PR #5963](https://github.com/alphagov/govuk_publishing_components/pull/5963))
+* Add a single fetch for all single page notification buttons per page ([PR #5928](https://github.com/alphagov/govuk_publishing_components/pull/5928))
 
 ## 72.2.0
 

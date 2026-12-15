@@ -42,7 +42,12 @@
         }
 
         const personalisationEndpoint = this.getPersonalisationEndpoint(this.basePathInput.value, this.buttonLocation)
-        const personalisationData = await this.getPersonalisationData(personalisationEndpoint, 10000)
+
+        if (!SinglePageNotificationButton.sharedFetchPromise) {
+          SinglePageNotificationButton.sharedFetchPromise = this.getPersonalisationData(personalisationEndpoint, 10000)
+        }
+
+        const personalisationData = await SinglePageNotificationButton.sharedFetchPromise
         const customButtonText = this.getCustomButtonText(personalisationData.active, this.customSubscribeText, this.customUnsubscribeText)
 
         if (customButtonText) {
@@ -126,6 +131,14 @@
       if (activeState === false) return customSubscribeText
     }
   }
+
+  /**
+   * Shared across all single page notification buttons on the page, so only
+   * one subscription request is made
+   *
+   * @type {Promise<EmailSubscriptionData> | null}
+   */
+  SinglePageNotificationButton.sharedFetchPromise = null
 
   Modules.SinglePageNotificationButton = SinglePageNotificationButton
 })(window.GOVUK.Modules)
