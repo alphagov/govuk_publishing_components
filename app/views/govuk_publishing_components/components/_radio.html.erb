@@ -12,6 +12,7 @@
   small ||= false
   inline ||= false
   heading_level = shared_helper.get_heading_level
+  heading_is_text_only = heading_level == "span" # the shared helper returns "span" when heading_level is 0
   heading_classes = %w(govuk-fieldset__heading)
   heading_classes << "gem-c-radio__heading-text" if heading_level == "h1"
 
@@ -42,7 +43,7 @@
   radio_classes << "govuk-radios--inline" if inline
 
   legend_classes = %w(govuk-fieldset__legend)
-  legend_classes << "govuk-fieldset__legend--#{size}" unless heading_level == "span" # `span` is returned by the shared helper if heading_level is set to 0 in the local assigns
+  legend_classes << "govuk-fieldset__legend--#{size}" unless heading_is_text_only
   legend_classes << "govuk-visually-hidden" if visually_hidden_heading
 
   aria = "#{hint_id} #{"#{error_id}" if has_error}".strip if hint or has_error
@@ -54,7 +55,7 @@
   <%= tag.fieldset class: "govuk-fieldset", "aria-describedby": aria do %>
     <% if heading.present? %>
       <%= tag.legend class: legend_classes do %>
-        <%= tag.span(heading_caption, class: "govuk-caption-#{size}") if heading_caption.present? %>
+        <%= tag.span(heading_caption, class: "govuk-caption-#{size}") if heading_caption.present? && !heading_is_text_only %>
         <%= content_tag(heading_level, heading, class: heading_classes) %>
       <% end %>
     <% end %>

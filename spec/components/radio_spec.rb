@@ -167,6 +167,24 @@ describe "Radio", type: :view do
     assert_select "legend h2", false
   end
 
+  it "renders no caption if heading_level is 0" do
+    render_component(
+      name: "radio-group-legend",
+      heading: "What is your favourite smartie?",
+      heading_caption: "Question 3 of 9",
+      heading_level: 0,
+      items: [
+        { label: "Red", value: "red" },
+        { label: "Blue", value: "blue" },
+      ],
+    )
+    assert_select ".govuk-radios"
+    assert_select "legend", "What is your favourite smartie?"
+    assert_select "legend span.govuk-fieldset__heading", true
+    assert_select "legend [class*='govuk-caption-']", false
+    assert_select "legend[class*='govuk-fieldset__legend--']", false
+  end
+
   it "renders radio-group with a page heading caption" do
     render_component(
       name: "favourite-skittle",
