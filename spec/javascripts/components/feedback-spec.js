@@ -509,6 +509,45 @@ describe('Feedback component', function () {
     })
   })
 
+  // TODO: Revisit the behaviour tested below when the component is refactored
+  // to use Fetch, and review what should happen when a request is cancelled.
+  describe('cancelling the form while a submission is pending', function () {
+    beforeEach(function () {
+      jasmine.Ajax.install()
+      loadFeedbackComponent()
+      fillAndSubmitSomethingIsWrongForm()
+      document.querySelector('#something-is-wrong .js-close-form').click()
+    })
+
+    afterEach(function () {
+      jasmine.Ajax.uninstall()
+    })
+
+    it('shows the error in the submitted form, not the currently open form', function () {
+      document.querySelector('.js-page-is-not-useful').click()
+      jasmine.Ajax.requests.mostRecent().respondWith({ status: 500, contentType: 'text/plain', responseText: '' })
+
+      expect(document.querySelector('#something-is-wrong .js-errors').textContent).toContain('unable to receive your message')
+      expect(document.querySelector('#page-is-not-useful .js-errors').textContent.trim()).toBe('')
+    })
+
+    it('shows an error and re-enables submit when the request fails', function () {
+      var $form = document.querySelector('#something-is-wrong')
+      var $submit = $form.querySelector('[type=submit]')
+
+      expect(feedbackComponent.activeForm).toBe(false)
+      expect($submit.disabled).toBe(true)
+
+      expect(function () {
+        jasmine.Ajax.requests.mostRecent().respondWith({ status: 500, contentType: 'text/plain', responseText: '' })
+      }).not.toThrow()
+
+      expect($form.querySelector('.js-errors').textContent).toContain('unable to receive your message')
+      expect($submit.disabled).toBe(false)
+      expect(feedbackComponent.activeForm).toBe(false)
+    })
+  })
+
   describe('testing honeypot metadata on the "report a problem" form', function () {
     beforeEach(function () {
       jasmine.clock().install()
