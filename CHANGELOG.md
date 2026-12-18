@@ -8,7 +8,7 @@
   of the commit log.
 
 ## Unreleased
-
+* Do not render radio caption when heading_level is 0 ([PR #5978](https://github.com/alphagov/govuk_publishing_components/pull/5978))
 * Add component wrapper to govspeak html component ([PR #5974](https://github.com/alphagov/govuk_publishing_components/pull/5974))
 * Update chart fallback text on mobile ([PR #5963](https://github.com/alphagov/govuk_publishing_components/pull/5963))
 * Add a single fetch for all single page notification buttons per page ([PR #5928](https://github.com/alphagov/govuk_publishing_components/pull/5928))

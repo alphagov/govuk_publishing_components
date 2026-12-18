@@ -124,6 +124,8 @@ examples:
       By default, text supplied for the `legend` is wrapped inside a `h2`. This can be changed using the `heading_level` option.
 
       If `heading_level` is `1` and `heading_size` is not set, the text size will be `xl`.
+
+      If `heading_level` is `0` the legend will contain only the text supplied and no heading element. In this situation no caption will be rendered even if supplied.
     data:
       name: "radio-group-description"
       heading: "What is your favourite colour?"
