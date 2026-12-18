@@ -40,17 +40,6 @@ examples:
     data:
       base_path: '/current-page-path'
       js_enhancement: true
-  with_button_location:
-    description: |
-      When there is more than one button on a page, we should specify their location so that Analytics can differentiate between them.
-
-      The location should have one of two values: `top` or `bottom`.
-
-      When this parameter is passed, its value is reflected in the `data-action` attribute (i.e "Unsubscribe-button-top"). When the flag is not present, `data-action` defaults to "Subscribe-button" or "Unsubscribe-button", depending on the state of the button.
-    data:
-      base_path: '/current-page-path'
-      js_enhancement: true
-      button_location: 'top'
   with_custom_button_text:
     description: The component accepts custom button text, provided that both subscribe and unsubscribe text is provided.
     data:
