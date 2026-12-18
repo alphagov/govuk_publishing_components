@@ -14,6 +14,7 @@
 * Add a single fetch for all single page notification buttons per page ([PR #5928](https://github.com/alphagov/govuk_publishing_components/pull/5928))
 * Fix feedback component errors on slow connections ([PR #5919](https://github.com/alphagov/govuk_publishing_components/pull/5919))
 * Remove rebranded prefix from service header markup and css updates ([PR #5980](https://github.com/alphagov/govuk_publishing_components/pull/5980))
+* Remove 'button location' from Single Page Notification Button component ([PR #5981](https://github.com/alphagov/govuk_publishing_components/pull/5981))
 
 ## 72.2.0
 
