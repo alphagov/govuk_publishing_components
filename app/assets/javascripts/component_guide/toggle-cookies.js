@@ -33,6 +33,7 @@
         // decline cookies
         window.GOVUK.setDefaultConsentCookie()
         window.GOVUK.deleteCookie('cookies_preferences_set')
+        this.reload()
       } else {
         // consent to cookies
         window.GOVUK.approveAllCookieTypes()
@@ -48,6 +49,11 @@
       } else {
         return false
       }
+    }
+
+    // separate so we can block it during testing
+    reload () {
+      window.location.reload()
     }
   }
   Modules.ToggleCookies = ToggleCookies
