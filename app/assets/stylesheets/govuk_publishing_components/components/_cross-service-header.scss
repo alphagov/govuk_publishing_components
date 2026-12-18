@@ -7,14 +7,14 @@ $block-link-spacing: govuk-spacing(3);
 $logo-height: 30px;
 $toggle-border-height: 3px;
 
-.gem-c-rebranded-one-login-header {
+.gem-c-one-login-header {
   color: govuk-colour("white");
   position: relative;
   background: govuk-functional-colour(brand);
   @include govuk-font($size: 16);
 }
 
-.gem-c-rebranded-one-login-header__container {
+.gem-c-one-login-header__container {
   display: flex;
   position: relative;
   justify-content: space-between;
@@ -23,7 +23,7 @@ $toggle-border-height: 3px;
   border-bottom: 1px solid transparent;
 }
 
-.gem-c-rebranded-one-login-header__logo {
+.gem-c-one-login-header__logo {
   min-width: max-content;
   max-width: 33.33%;
   // this strange non-standard spacing came from the Design System
@@ -37,7 +37,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__logotype {
+.gem-c-one-login-header__logotype {
   display: inline-block;
   position: relative;
   top: -3px;
@@ -55,7 +55,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__link--homepage {
+.gem-c-one-login-header__link--homepage {
   // Font size needs to be set on the link so that the box sizing is correct
   // in Firefox
   display: inline;
@@ -81,9 +81,7 @@ $toggle-border-height: 3px;
   &:active {
     // Negate the added border
     margin-bottom: $govuk-header-link-underline-thickness * -1;
-    // Omitting colour will use default value of currentColor – if we
-    // specified currentColor explicitly IE8 would ignore this rule.
-    border-bottom: $govuk-header-link-underline-thickness solid;
+    border-bottom: $govuk-header-link-underline-thickness solid currentColor;
   }
 
   // Remove any borders that show when focused and hovered.
@@ -93,8 +91,8 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__link,
-.gem-c-rebranded-one-login-header__nav__link {
+.gem-c-one-login-header__link,
+.gem-c-one-login-header__nav__link {
   &:link,
   &:visited {
     text-decoration: none;
@@ -116,7 +114,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__link {
+.gem-c-one-login-header__link {
   word-spacing: -0.375rem;
 
   & > * {
@@ -128,11 +126,11 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav {
+.gem-c-one-login-header__nav {
   @include govuk-media-query($until: tablet) {
     width: 100%;
 
-    &.gem-c-rebranded-one-login-header__nav--open {
+    &.gem-c-one-login-header__nav--open {
       border-top: 1px solid transparent;
     }
   }
@@ -142,7 +140,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav__link {
+.gem-c-one-login-header__nav__link {
   font-weight: bold;
 
   @include govuk-media-query($from: tablet) {
@@ -199,7 +197,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav__link-content {
+.gem-c-one-login-header__nav__link-content {
   @include govuk-media-query($from: tablet) {
     padding: 0 $block-link-spacing;
     display: flex;
@@ -212,7 +210,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav__list {
+.gem-c-one-login-header__nav__list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -232,7 +230,7 @@ $toggle-border-height: 3px;
 }
 
 // if JS is unavailable, the nav links are expanded and the toggle button is hidden
-.toggle-enabled .gem-c-rebranded-one-login-header__nav__list {
+.toggle-enabled .gem-c-one-login-header__nav__list {
   @include govuk-media-query($until: tablet) {
     display: none;
   }
@@ -242,13 +240,13 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav--open .gem-c-rebranded-one-login-header__nav__list {
+.gem-c-one-login-header__nav--open .gem-c-one-login-header__nav__list {
   @include govuk-media-query($until: tablet) {
     display: block;
   }
 }
 
-.gem-c-rebranded-one-login-header__nav__list-item {
+.gem-c-one-login-header__nav__list-item {
   @include govuk-media-query($from: tablet) {
     border-left: none;
     margin-right: 0;
@@ -266,17 +264,17 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-cross-service-header__logo {
+.gem-c-cross-service-header__logo {
   margin-right: $toggle-content-spacing;
 }
 
-.gem-c-rebranded-cross-service-header__logo--nav {
+.gem-c-cross-service-header__logo--nav {
   @include govuk-media-query($until: tablet) {
     display: none;
   }
 }
 
-.gem-c-rebranded-cross-service-header__toggle {
+.gem-c-cross-service-header__toggle {
   display: none;
   position: absolute;
   right: 0;
@@ -299,7 +297,7 @@ $toggle-border-height: 3px;
   &:focus {
     @include toggle-button-focus;
 
-    &.gem-c-rebranded-cross-service-header__toggle--open {
+    &.gem-c-cross-service-header__toggle--open {
       @include toggle-button-focus;
     }
 
@@ -308,19 +306,19 @@ $toggle-border-height: 3px;
       @include toggle-button-focus;
 
       // stylelint-disable-next-line selector-no-qualifying-type
-      &.gem-c-rebranded-cross-service-header__toggle--open {
+      &.gem-c-cross-service-header__toggle--open {
         @include toggle-button-focus;
       }
     }
   }
 
-  &.gem-c-rebranded-cross-service-header__toggle--open {
+  &.gem-c-cross-service-header__toggle--open {
     background-color: govuk-colour("white");
     color: govuk-functional-colour(brand);
   }
 }
 
-.toggle-enabled .gem-c-rebranded-cross-service-header__toggle {
+.toggle-enabled .gem-c-cross-service-header__toggle {
   display: inline;
 
   @include govuk-media-query($from: tablet) {
@@ -328,7 +326,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-cross-service-header__toggle-content-wrapper {
+.gem-c-cross-service-header__toggle-content-wrapper {
   position: relative;
   display: flex;
   align-items: center;
@@ -346,7 +344,7 @@ $toggle-border-height: 3px;
     border-top: 0.15rem solid;
     border-right: 0.15rem solid;
 
-    .gem-c-rebranded-cross-service-header__toggle--open & {
+    .gem-c-cross-service-header__toggle--open & {
       transform: translateY(30%) rotate(-45deg);
     }
   }
@@ -361,17 +359,17 @@ $toggle-border-height: 3px;
     // the underline that appears on hover/focus should be 1px from the bottom of the container
     bottom: calc(1px - $toggle-padding);
 
-    .gem-c-rebranded-cross-service-header__toggle:hover & {
+    .gem-c-cross-service-header__toggle:hover & {
       background-color: govuk-colour("white");
     }
 
-    .gem-c-rebranded-cross-service-header__toggle--open &,
-    .gem-c-rebranded-cross-service-header__toggle--open:hover & {
+    .gem-c-cross-service-header__toggle--open &,
+    .gem-c-cross-service-header__toggle--open:hover & {
       background-color: govuk-functional-colour(brand);
     }
 
-    .gem-c-rebranded-cross-service-header__toggle:focus &,
-    .gem-c-rebranded-cross-service-header__toggle:focus-visible & {
+    .gem-c-cross-service-header__toggle:focus &,
+    .gem-c-cross-service-header__toggle:focus-visible & {
       background-color: govuk-functional-colour(focus-text);
 
       &:hover {
@@ -381,7 +379,7 @@ $toggle-border-height: 3px;
   }
 }
 
-.gem-c-rebranded-one-login-header__logo-dot {
+.gem-c-one-login-header__logo-dot {
   fill: #00ffe0;
 
   // Override Dot colour when printing
