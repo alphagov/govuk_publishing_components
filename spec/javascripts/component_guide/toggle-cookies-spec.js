@@ -2,12 +2,14 @@
 /* global GOVUK */
 
 describe('Toggle cookies', function () {
-  var container
+  var container, module
 
   function initialise () {
     container = document.createElement('div')
     document.body.appendChild(container)
-    new GOVUK.Modules.ToggleCookies(container).init()
+    module = new GOVUK.Modules.ToggleCookies(container)
+    spyOn(module, 'reload') // spying blocks the method, stops the page reloading every time
+    module.init()
   }
 
   afterEach(function () {
@@ -22,7 +24,7 @@ describe('Toggle cookies', function () {
     })
 
     it('adds an "accept cookies" toggle element', function () {
-      expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">accept cookies</a></small>')
+      expect(container.querySelector('.toggle-link a').textContent).toEqual('accept cookies')
     })
 
     it('accepts cookies when the link is clicked', function () {
@@ -50,12 +52,14 @@ describe('Toggle cookies', function () {
 
     it('rejects cookies when the link is clicked', function () {
       container.querySelector('a').click()
+      expect(module.reload).toHaveBeenCalled()
       expect(window.GOVUK.getConsentCookie()).toEqual({ essential: true, settings: false, usage: false, campaigns: false })
       expect(window.GOVUK.getCookie('cookies_preferences_set')).toEqual(null)
     })
 
     it('changes the text appropriately when the link is clicked', function () {
       container.querySelector('a').click()
+      expect(module.reload).toHaveBeenCalled()
       expect(container.innerHTML).toEqual('<small class="toggle-link"><a href="#" class="govuk-link">accept cookies</a></small>')
     })
   })

@@ -2,8 +2,8 @@
   class ToggleCookies {
     constructor (module) {
       this.module = module
-      this.cookiesAreOn = 'clear cookies'
-      this.cookiesAreCleared = 'accept cookies'
+      this.clearLabel = 'clear cookies'
+      this.acceptLabel = 'accept cookies'
     }
 
     init () {
@@ -25,7 +25,7 @@
     }
 
     updateText () {
-      this.toggle.textContent = this.cookieConsent() ? this.cookiesAreOn : this.cookiesAreCleared
+      this.toggle.textContent = this.cookieConsent() ? this.clearLabel : this.acceptLabel
     }
 
     updateConsent () {
@@ -33,6 +33,7 @@
         // decline cookies
         window.GOVUK.setDefaultConsentCookie()
         window.GOVUK.deleteCookie('cookies_preferences_set')
+        this.reload()
       } else {
         // consent to cookies
         window.GOVUK.approveAllCookieTypes()
@@ -48,6 +49,11 @@
       } else {
         return false
       }
+    }
+
+    // separate so we can block it during testing
+    reload () {
+      window.location.reload()
     }
   }
   Modules.ToggleCookies = ToggleCookies
