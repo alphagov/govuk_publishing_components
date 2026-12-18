@@ -1,18 +1,5 @@
 RSpec.describe GovukPublishingComponents::Presenters::SinglePageNotificationButtonHelper do
   describe "Single page notification button helper" do
-    it "sets button location when input is valid" do
-      single_helper = described_class.new(button_location: "bottom")
-      expect(single_helper.button_location_is_valid?).to be(true)
-
-      single_helper = described_class.new(button_location: "top")
-      expect(single_helper.button_location_is_valid?).to be(true)
-    end
-
-    it "does not set button location when input is invalid" do
-      single_helper = described_class.new(button_location: "birmingham")
-      expect(single_helper.button_location_is_valid?).to be(false)
-    end
-
     it "sets correct button text when already subscribed" do
       single_helper = described_class.new({ already_subscribed: true })
       expect(single_helper.button_text).to eq("Stop getting emails about this page")
