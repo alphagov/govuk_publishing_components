@@ -18,7 +18,6 @@
 @use "components/contextual-guidance";
 @use "components/contextual-sidebar";
 @use "components/cookie-banner";
-@use "components/cross-service-header";
 @use "components/date-input";
 @use "components/datetime-fields";
 @use "components/details";
@@ -89,3 +88,4 @@
 @use "components/textarea";
 @use "components/translation-nav";
 @use "components/warning-text";
+@use "vendor/cross-service-header";

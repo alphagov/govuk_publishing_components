@@ -52,7 +52,12 @@ module GovukPublishingComponents
       components = find_all_partials_in(get_used_component_names)
 
       components.map { |component|
-        "@use 'govuk_publishing_components/components/#{component.gsub('_', '-')}';" if component_has_sass_file(component.gsub("_", "-"))
+        component_name = component.gsub("_", "-")
+        directory = %w[components vendor].find do |dir|
+          component_has_sass_file(component_name, dir)
+        end
+
+        "@use 'govuk_publishing_components/#{directory}/#{component_name}';" if directory
       }.compact.uniq.sort.join("\n").squeeze("\n").prepend(additional_files)
     end
 
@@ -137,8 +142,8 @@ module GovukPublishingComponents
       extra_components.flatten.uniq.sort
     end
 
-    def component_has_sass_file(component)
-      Pathname.new(@component_gem_path + "/app/assets/stylesheets/govuk_publishing_components/components/_#{component}.scss").exist?
+    def component_has_sass_file(component, directory = "components")
+      Pathname.new(@component_gem_path + "/app/assets/stylesheets/govuk_publishing_components/#{directory}/_#{component}.scss").exist?
     end
 
     def component_has_js_file(component)

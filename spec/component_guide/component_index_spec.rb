@@ -49,7 +49,6 @@ describe "Component guide index", :capybara do
 @use 'govuk_publishing_components/components/button';
 @use 'govuk_publishing_components/components/contextual-sidebar';
 @use 'govuk_publishing_components/components/cookie-banner';
-@use 'govuk_publishing_components/components/cross-service-header';
 @use 'govuk_publishing_components/components/error-message';
 @use 'govuk_publishing_components/components/error-summary';
 @use 'govuk_publishing_components/components/feedback';
@@ -75,7 +74,8 @@ describe "Component guide index", :capybara do
 @use 'govuk_publishing_components/components/step-by-step-nav-related';
 @use 'govuk_publishing_components/components/tabs';
 @use 'govuk_publishing_components/components/tag';
-@use 'govuk_publishing_components/components/textarea';"
+@use 'govuk_publishing_components/components/textarea';
+@use 'govuk_publishing_components/vendor/cross-service-header';"
 
     expect(page).to have_css(".govuk-heading-m", text: "Gem components used by this app (18)")
     expect(page).to have_css(".govuk-details__summary-text", text: "Suggested imports for this application")
