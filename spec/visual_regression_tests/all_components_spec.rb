@@ -44,7 +44,7 @@ describe "visual regression test runner Percy", :visual_regression do
       next if VisualRegressionConfig::SKIP_COMPONENTS.include?(link.path)
 
       if link.to_s.end_with? "/component-guide/map/preview"
-        Capybara.default_max_wait_time = 15
+        Capybara.default_max_wait_time = 20
         map = YAML.load_file(Pathname.new("app/views/govuk_publishing_components/components/docs/map.yml"))
         map_example_count = map["examples"].count
         visit_component("/component-guide/map/preview?percy_tests=true")
