@@ -19,6 +19,17 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
+Capybara.register_driver :selenium_chrome_map_headless do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+  options.add_argument("--headless=new")
+  options.add_argument("--no-sandbox")
+  options.add_argument("--disable-dev-shm-usage")
+  options.add_argument("--disable-gpu")
+  options.add_argument("--enable-unsafe-swiftshader") # software WebGL, map only
+  options.add_argument("--window-size=1280,1024")
+  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+end
+
 module ClearStorageWithoutWildcardOrigin
 private
 
