@@ -37,7 +37,7 @@
     "sortablejs": "^1.15.7"
   },
   "devDependencies": {
-    "@percy/cli": "^1.33.1",
+    "@percy/cli": "^1.33.2",
     "jasmine-browser-runner": "^5.0.0",
     "jasmine-core": "^7.1.0",
     "postcss": "^8.5.35",
