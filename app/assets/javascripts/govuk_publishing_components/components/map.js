@@ -52,8 +52,7 @@ window.GOVUK.Modules = window.GOVUK.Modules || {};
       })
 
       // add the site font into the map styles
-      window.GOVUK.mapComponentStyles = window.GOVUK.mapComponentStyles || {}
-      window.GOVUK.mapComponentStyles['font-faces'] = {
+      const fontFaces = {
         'GDS Transport': [
           {
             url: this.$module.getAttribute('data-font-light')
@@ -66,24 +65,48 @@ window.GOVUK.Modules = window.GOVUK.Modules || {};
         ]
       }
 
-      const mapStyles = [
-        {
-          id: 'colour',
-          label: 'Colour',
-          url: window.GOVUK.mapComponentStyles,
-          thumbnail: '',
-          backgroundColor: '#f5f5f0',
-          attribution: ''
-        }
-      ]
+      window.GOVUK.mapComponentStyles = window.GOVUK.mapComponentStyles || {}
+      window.GOVUK.mapComponentStyles['font-faces'] = fontFaces
+      window.GOVUK.mapComponentStylesBlackAndWhite = window.GOVUK.mapComponentStylesBlackAndWhite || {}
+      window.GOVUK.mapComponentStylesBlackAndWhite['font-faces'] = fontFaces
 
-      const mapStylesPlugin = defra.mapStylesPlugin({ mapStyles: mapStyles })
+      const defaultMapStyle = {
+        id: 'colour',
+        label: 'Colour',
+        url: window.GOVUK.mapComponentStyles,
+        backgroundColor: '#f5f5f0',
+        attribution: ''
+      }
+
+      const plugins = [this.interactPlugin, datasetsPlugin]
+      if (this.$module.getAttribute('data-map-styles') === 'true') {
+        const mapStyles = [
+          Object.assign({}, defaultMapStyle, {
+            thumbnail: this.$module.getAttribute('data-thumbnail-default')
+          })
+        ]
+        let manifest
+        if (this.$module.getAttribute('data-style-switcher') === 'true') {
+          mapStyles.push({
+            id: 'black-and-white',
+            label: 'Black and white',
+            url: window.GOVUK.mapComponentStylesBlackAndWhite,
+            thumbnail: this.$module.getAttribute('data-thumbnail-black-and-white')
+          })
+        } else {
+          manifest = {
+            buttons: [{ id: 'mapStyles', label: 'Map size' }],
+            panels: [{ id: 'mapStyles', label: 'Map size' }]
+          }
+        }
+        plugins.push(defra.mapStylesPlugin({ mapStyles, manifest }))
+      }
 
       const config = {
         mapProvider: defra.maplibreProvider({ workerUrl: cspWorker }),
         behaviour: 'inline',
-        mapStyle: mapStyles[0],
-        plugins: [this.interactPlugin, datasetsPlugin, mapStylesPlugin],
+        mapStyle: defaultMapStyle,
+        plugins,
         urlPosition: 'none',
         minZoom: 4,
         maxZoom: 16,
