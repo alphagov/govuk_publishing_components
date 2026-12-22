@@ -47,8 +47,13 @@ describe "visual regression test runner Percy", :visual_regression do
         Capybara.default_max_wait_time = 15
         map = YAML.load_file(Pathname.new("app/views/govuk_publishing_components/components/docs/map.yml"))
         map_example_count = map["examples"].count
-        visit_component("/component-guide/map/preview?percy_tests=true")
-        page.assert_selector("[data-map-loaded]", minimum: map_example_count)
+
+        Capybara.using_driver(:selenium_chrome_map_headless) do
+          visit_component("/component-guide/map/preview?percy_tests=true")
+          page.assert_selector("[data-map-loaded]", minimum: map_example_count)
+          page.percy_snapshot(component_name)
+        end
+        next
       else
         Capybara.default_max_wait_time = 2
         visit_component(link)
