@@ -3,6 +3,7 @@ module GovukPublishingComponents
     class ComponentWrapperHelper
       def initialize(options)
         @options = options
+        @valid_options = @options[:valid_options] || []
 
         check_id_is_valid(@options[:id]) if @options.include?(:id)
         check_data_attributes_are_valid(@options[:data_attributes]) if @options.include?(:data_attributes)
@@ -44,6 +45,10 @@ module GovukPublishingComponents
         attributes[:title] = @options[:title] if @options[:title].present?
 
         attributes
+      end
+
+      def unused_options
+        @options.stringify_keys.keys.sort - all_attributes.stringify_keys.keys.sort - @valid_options.sort - %w[classes margin_bottom valid_options]
       end
 
       def set_id(id)

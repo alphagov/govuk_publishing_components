@@ -493,5 +493,24 @@ RSpec.describe GovukPublishingComponents::Presenters::ComponentWrapperHelper do
         expect(helper.all_attributes[:class]).to eql("govuk-!-margin-bottom-0")
       end
     end
+
+    describe "unused_options" do
+      it "shows any passed options it does not expect" do
+        helper = described_class.new(dir: "rtl", text: "text", href: "href", made_up_option: 1)
+        expect(helper.unused_options).to eql(%w[href made_up_option text])
+      end
+
+      it "shows any passed options it does not expect when margin_bottom and class are included" do
+        helper = described_class.new(margin_bottom: 5, dir: "rtl", text: "text", href: "href", made_up_option: 1)
+        helper.add_class("gem-c-test")
+        expect(helper.unused_options).to eql(%w[href made_up_option text])
+      end
+
+      it "shows any passed options it does not expect given extra valid options" do
+        helper = described_class.new(margin_bottom: 5, dir: "rtl", text: "text", href: "href", made_up_option: 1, valid_options: %w[href text])
+        helper.add_class("gem-c-test")
+        expect(helper.unused_options).to eql(%w[made_up_option])
+      end
+    end
   end
 end
