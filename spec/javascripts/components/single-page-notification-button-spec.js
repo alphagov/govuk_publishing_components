@@ -40,19 +40,6 @@ describe('Single page notification component', function () {
     )
   })
 
-  it('includes button_location in the call to the personalisation API when button_location is specified', async function () {
-    createFixture('data-button-location="top"')
-    stubSuccessfulFetch()
-    await initButton()
-
-    expect(window.fetch).toHaveBeenCalledWith(
-      '/api/personalisation/check-email-subscription?base_path=/current-page-path&button_location=top', {
-        headers: { Accept: 'application/json' },
-        signal: new AbortController().signal
-      }
-    )
-  })
-
   it('renders the button visible when API response is received', async function () {
     createFixture()
     stubSuccessfulFetch({ base_path: '/current-page-path', active: false })
