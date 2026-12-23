@@ -4,6 +4,7 @@
 // although it can be loaded as a sass module, there doesn't appear to be an immediate benefit
 // https://www.npmjs.com/package/@defra/interactive-map
 @import "@defra/interactive-map/dist/css/index";
+@import "@defra/interactive-map/plugins/map-styles/dist/css/index";
 
 .gem-c-map--enabled {
   padding: 0;
@@ -46,6 +47,22 @@
 }
 
 // defra map override styles
+
+// Until the plugin can show map size on its own, hide the single style and
+// the repeated "Map size" heading: https://github.com/DEFRA/interactive-map/issues/768
+.im-c-map-styles__group:has(.im-c-map-styles__item:only-child) {
+  display: none;
+
+  + .im-c-map-styles__group {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  + .im-c-map-styles__group .im-c-map-styles__heading {
+    display: none;
+  }
+}
+
 .im-c-open-map-button {
   margin-bottom: govuk-spacing(2);
 }

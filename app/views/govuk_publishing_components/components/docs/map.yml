@@ -99,6 +99,24 @@ examples:
       centre:
       - -0.1236
       - 51.5316
+  with_map_size:
+    description: Adds a Map size button that lets users change the size of the map's text and symbols.
+    data:
+      map_size: true
+      heading_text: Kings Cross and St Pancras
+      zoom: 12
+      centre:
+      - -0.1236
+      - 51.5316
+  with_style_switcher:
+    description: Adds a Styles button that lets users switch between a colour and a black and white map style and change the map size. You don't need to set `map_size` as well.
+    data:
+      style_switcher: true
+      heading_text: Islington
+      zoom: 12
+      centre:
+      - -0.1031
+      - 51.5362
   without_ga4_tracking:
     data:
       disable_ga4: true

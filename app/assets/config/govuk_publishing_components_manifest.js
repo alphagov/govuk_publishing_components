@@ -15,4 +15,7 @@
 //= link govuk_publishing_components/components/map/defra-map.js
 //= link govuk_publishing_components/components/map/im-maplibre-worker.js
 //= link govuk_publishing_components/components/map/map-styles.js
+//= link govuk_publishing_components/components/map/map-styles-black-and-white.js
 //= link govuk_publishing_components/components/map/map-test.geojson
+//= link govuk_publishing_components/components/map/map-style-bw.png
+//= link govuk_publishing_components/components/map/map-style-colour.png
