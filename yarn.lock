@@ -1511,10 +1511,10 @@ dunder-proto@^1.0.0, dunder-proto@^1.0.1:
     es-errors "^1.3.0"
     gopd "^1.2.0"
 
-earcut@^3.2.4:
-  version "3.2.4"
-  resolved "https://registry.yarnpkg.com/earcut/-/earcut-3.2.4.tgz#a030635fbb9a639984ce0e319b0f16e17e6e15ad"
-  integrity sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==
+earcut@^3.2.5:
+  version "3.3.0"
+  resolved "https://registry.yarnpkg.com/earcut/-/earcut-3.3.0.tgz#d9d41a1b06964d05a96d39abf56970c9f67a8c18"
+  integrity sha512-hgZvDTH+v/vKMPC83r0x7UiIl/FJeX0+OG16INfInE9Ch7oytO5wrYq3oVwPLZ2+4Cwnjo3DbAdFVYWW3VKBaQ==
 
 ee-first@1.1.1:
   version "1.1.1"
@@ -3012,10 +3012,10 @@ map-age-cleaner@^0.1.3:
   dependencies:
     p-defer "^1.0.0"
 
-maplibre-gl@^6.14.0, maplibre-gl@^6.23.0:
-  version "6.23.0"
-  resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-6.23.0.tgz#807565d7e488c9c89a7b06806e2bf925ae2fc982"
-  integrity sha512-/kOeMwJjW2AcxMjN6N2ygvE2XtsesllucSF+SdWKwX6s4eqVKYWCvin4auSTckbzcUuJ4EqJjv/194duoxFtLw==
+maplibre-gl@^6.14.0, maplibre-gl@^6.23.1:
+  version "6.23.1"
+  resolved "https://registry.yarnpkg.com/maplibre-gl/-/maplibre-gl-6.23.1.tgz#55a13d00794d0ebd8bd331cc7017500427769677"
+  integrity sha512-9vAWeyIugeEHxp64//YDmnQmM7jEBzpxrw6iZVqwYrDo8BSz1/9H5Dy3OzlaizwDVaZEXP5pf3BvNHZOlkMm9Q==
   dependencies:
     "@mapbox/point-geometry" "^1.1.0"
     "@mapbox/tiny-sdf" "^2.3.0"
@@ -3027,7 +3027,7 @@ maplibre-gl@^6.14.0, maplibre-gl@^6.23.0:
     "@maplibre/vt-pbf" "^4.3.5"
     "@types/geojson" "^7946.0.16"
     bidi-js "^1.1.0"
-    earcut "^3.2.4"
+    earcut "^3.2.5"
     gl-matrix "^3.4.4"
     kdbush "^4.1.0"
     murmurhash-js "^1.0.0"
