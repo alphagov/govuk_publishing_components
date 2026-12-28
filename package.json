@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@percy/cli": "^1.33.2",
-    "jasmine-browser-runner": "^5.0.0",
+    "jasmine-browser-runner": "^5.1.0",
     "jasmine-core": "^7.1.0",
     "postcss": "^8.5.35",
     "standardx": "^7.0.0",
