@@ -12,9 +12,6 @@
       this.button = this.$module.querySelector('.gem-c-button__outline--notification')
 
       /** @type {string | null} */
-      this.buttonLocation = this.$module.getAttribute('data-button-location')
-
-      /** @type {string | null} */
       this.customSubscribeText = this.$module.getAttribute('data-button-text-subscribe')
 
       /** @type {string | null} */
@@ -41,7 +38,7 @@
           throw new Error('Base path required')
         }
 
-        const personalisationEndpoint = this.getPersonalisationEndpoint(this.basePathInput.value, this.buttonLocation)
+        const personalisationEndpoint = this.getPersonalisationEndpoint(this.basePathInput.value)
 
         if (!SinglePageNotificationButton.sharedFetchPromise) {
           SinglePageNotificationButton.sharedFetchPromise = this.getPersonalisationData(personalisationEndpoint, 10000)
@@ -65,15 +62,10 @@
      * Get the personalisation data endpoint
      *
      * @param {string} basePath The base path to use
-     * @param {string | null} buttonLocation This attribute is passed through to the personalisation API to ensure the updated button has the same button_location for analytics
      * @returns {string} The personalisation endpoint to use
      */
-    getPersonalisationEndpoint (basePath, buttonLocation) {
+    getPersonalisationEndpoint (basePath) {
       const checkEmailSubscriptionEndpoint = '/api/personalisation/check-email-subscription'
-
-      if (buttonLocation) {
-        return `${checkEmailSubscriptionEndpoint}?base_path=${basePath}&button_location=${buttonLocation}`
-      }
 
       return `${checkEmailSubscriptionEndpoint}?base_path=${basePath}`
     }
